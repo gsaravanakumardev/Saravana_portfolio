@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import { Project } from "@/data/projects";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -16,8 +17,8 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
       viewport={{ once: true, margin: "-60px" }}
       transition={{ duration: 0.5, delay: index * 0.06 }}
     >
-      <Link href={`/work/${project.id}`} className="block">
-        {/* Large colored preview area - fills full width */}
+      <Link href={`/work/${project.id}`} className="block group">
+        {/* Preview area */}
         <div
           className="w-full overflow-hidden relative"
           style={{
@@ -25,17 +26,30 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             aspectRatio: "16/9",
           }}
         >
-          {/* Subtle gradient overlay */}
-          <div
-            className="absolute inset-0"
-            style={{
-              background: `linear-gradient(140deg, ${project.primaryColor} 0%, ${project.secondaryColor === "#fff" ? "rgba(255,255,255,0.18)" : project.secondaryColor + "55"} 100%)`,
-            }}
-          />
+          {project.mockImage ? (
+            <>
+              <Image
+                src={project.mockImage}
+                alt={project.title}
+                fill
+                className="object-contain w-auto h-full py-6"
+              />
+
+            </>
+          ) : (
+            /* Fallback: coloured gradient */
+            <div
+              className="absolute inset-0"
+              style={{
+                background: `linear-gradient(140deg, ${project.primaryColor} 0%, ${project.secondaryColor === "#fff" ? "rgba(255,255,255,0.18)" : project.secondaryColor + "55"} 100%)`,
+              }}
+            />
+          )}
+
           {/* Year badge */}
           <span
-            className="absolute top-5 right-5 text-xs font-bold tracking-widest uppercase opacity-60"
-            style={{ color: "#ffffff" }}
+            className="absolute top-5 right-5 text-xs font-bold tracking-widest uppercase opacity-80 z-10"
+            style={{ color: "#ffffff", textShadow: "0 1px 4px rgba(0,0,0,0.5)" }}
           >
             {project.year}
           </span>
@@ -43,7 +57,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
 
         {/* Content below the image area */}
         <div className="pt-5 pb-2">
-          {/* Title - large, like reference */}
+          {/* Title */}
           <h3
             className="font-serif text-foreground leading-tight mb-2"
             style={{ fontSize: "clamp(1.6rem, 3vw, 2.25rem)", fontWeight: 400 }}
@@ -56,7 +70,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
             // {project.category}
           </p>
 
-          {/* Button - only this element hovers */}
+          {/* CTA button */}
           <span className="inline-flex items-center gap-2 border border-foreground/30 text-foreground text-sm font-medium px-5 py-2.5 hover:border-primary hover:text-primary transition-colors">
             View Case Study <ArrowRight size={13} />
           </span>

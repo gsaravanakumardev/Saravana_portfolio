@@ -25,6 +25,7 @@ export type Project = {
   behanceUrl?: string;
   primaryColor: string;
   secondaryColor: string;
+  mockImage?: string;
   persona: Persona;
   persona2: Persona;
   process: { title: string; description: string }[];
@@ -63,6 +64,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/saravanan_design",
     primaryColor: "#F97415",
     secondaryColor: "#fff",
+    mockImage: "/ProjectsMock/Nexus Admin Dash Board.png",
     persona: {
       name: "Priya Narayan",
       age: 32,
@@ -118,6 +120,7 @@ export const projects: Project[] = [
     prototypeUrl: "https://vetri-tamilnadu-superapp.vercel.app/",
     primaryColor: "#F4C430",
     secondaryColor: "#C8102E",
+    mockImage: "/ProjectsMock/TVK App.png",
     persona: {
       name: "Muthu Selvam",
       age: 45,
@@ -170,6 +173,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/saravanan_design",
     primaryColor: "#007AFF",
     secondaryColor: "#fff",
+    mockImage: "/ProjectsMock/Whatsapp.png",
     persona: {
       name: "Anitha R.",
       age: 28,
@@ -222,6 +226,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/saravanan_design",
     primaryColor: "#006D77",
     secondaryColor: "#E29578",
+    mockImage: "/ProjectsMock/Curl Dairy.png",
     persona: {
       name: "Divya K.",
       age: 26,
@@ -274,6 +279,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/saravanan_design",
     primaryColor: "#617AFA",
     secondaryColor: "#fff",
+    mockImage: "/ProjectsMock/Complaint Tracker.png",
     persona: {
       name: "Ramesh V.",
       age: 38,
@@ -326,6 +332,7 @@ export const projects: Project[] = [
     behanceUrl: "https://www.behance.net/saravanan_design",
     primaryColor: "#0D3372",
     secondaryColor: "#F2ECE7",
+    mockImage: "/ProjectsMock/Medi Slot.png",
     persona: {
       name: "Lakshmi S.",
       age: 34,

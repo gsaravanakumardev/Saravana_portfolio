@@ -292,6 +292,16 @@ export default function About() {
                 View Certificate
               </span>
             </a>
+            <a href="https://drive.google.com/file/d/1Jv3yIOCJXV-ghzX8XvR80CRJ4jjDbn8z/view?usp=drive_link" target="_blank" rel="noreferrer"
+              className="block p-7 border border-border bg-card">
+              <p className="text-xs font-bold tracking-widest text-primary uppercase mb-3">Scribbles School of Design</p>
+              <h4 className="text-lg font-medium text-foreground mb-4 leading-snug">
+                UI/UX Design and Web Development
+              </h4>
+              <span className="inline-flex items-center gap-2 border border-foreground/30 text-foreground text-sm font-medium px-5 py-2.5 hover:border-primary hover:text-primary transition-colors">
+                View Certificate
+              </span>
+            </a>
           </div>
         </motion.div>
 
