@@ -7,7 +7,7 @@ import { projects } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
 import { ChevronLeft, ChevronRight, ArrowRight, Mail } from "lucide-react";
 
-const slidingWords = ["design", "research", "prototype", "create", "iterate"];
+const slidingWords = ["Design", "Research", "Prototype", "Create", "Iterate"];
 
 const designQuotes = [
   { quote: "Design is not just what it looks like and feels like. Design is how it works.", author: "Steve Jobs" },

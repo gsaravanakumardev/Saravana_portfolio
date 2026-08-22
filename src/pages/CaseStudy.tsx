@@ -49,7 +49,7 @@ export default function CaseStudy() {
   }
 
   return (
-    <div className="bg-background">
+    <div className="">
 
       {/* ══════════════════════════════════════════
           DESKTOP — Bento Grid

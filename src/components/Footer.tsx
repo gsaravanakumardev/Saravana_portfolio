@@ -5,7 +5,7 @@ import { Mail } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-secondary py-12 border-t border-border">
+    <footer className="w-full bg-background/30 backdrop-blur-md py-12 border-t border-border/50">
       <div className="max-w-7xl mx-auto px-6 text-center">
         <h2 className="font-serif text-3xl text-foreground mb-3" style={{ fontWeight: 400 }}>
           Let's connect!

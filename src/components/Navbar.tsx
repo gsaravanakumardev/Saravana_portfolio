@@ -39,7 +39,7 @@ export function Navbar() {
   };
 
   return (
-    <header className={`sticky top-0 z-50 w-full transition-all duration-300 ${scrolled ? "bg-background/90 backdrop-blur-md border-b border-border shadow-sm py-2" : "bg-transparent py-4"}`}>
+    <header className={`sticky top-0 z-50 w-full transition-all duration-300 border-b ${scrolled ? "bg-background/40 backdrop-blur-xl border-border/50" : "bg-transparent border-transparent"} py-3`}>
       <div className="max-w-7xl mx-auto px-6 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center gap-3 hover:opacity-80 transition-opacity z-50">
@@ -63,7 +63,7 @@ export function Navbar() {
               href={href}
               className={`text-sm font-medium transition-all px-4 py-2 rounded-full ${isActive(href)
                 ? "bg-primary text-primary-foreground"
-                : "text-foreground hover:bg-secondary"
+                : "text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"
                 }`}
               style={{ letterSpacing: "0.02em" }}
             >
@@ -72,7 +72,7 @@ export function Navbar() {
           ))}
           <button
             onClick={toggleTheme}
-            className="ml-3 p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            className="ml-3 p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
             aria-label="Toggle theme"
           >
             {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
@@ -83,7 +83,7 @@ export function Navbar() {
         <div className="flex md:hidden items-center gap-2 z-50">
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-secondary transition-colors"
+            className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
             aria-label="Toggle theme"
           >
             {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}
@@ -106,7 +106,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
             transition={{ duration: 0.2 }}
-            className="absolute top-full left-0 w-full bg-background border-b border-border shadow-lg py-4 px-6 md:hidden flex flex-col gap-2"
+            className="absolute top-full left-0 w-full bg-background border-b border-border py-4 px-6 md:hidden flex flex-col gap-2"
           >
             {navLinks.map(({ href, label }) => (
               <Link
@@ -114,7 +114,7 @@ export function Navbar() {
                 href={href}
                 className={`text-lg font-medium transition-all px-4 py-3 rounded-lg ${isActive(href)
                   ? "bg-primary/10 text-primary"
-                  : "text-foreground hover:bg-secondary"
+                  : "text-foreground hover:bg-white dark:hover:bg-white/10"
                   }`}
               >
                 {label}

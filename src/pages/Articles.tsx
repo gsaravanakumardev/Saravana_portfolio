@@ -5,7 +5,7 @@ import { articles } from "@/data/articles";
 
 export default function Articles() {
   return (
-    <div className="min-h-screen bg-background">
+    <div className="min-h-screen">
       <section className="max-w-7xl mx-auto px-6 py-12 md:py-20">
 
         <motion.div
