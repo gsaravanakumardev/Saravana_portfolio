@@ -29,6 +29,7 @@ export type Project = {
   persona: Persona;
   persona2: Persona;
   process: { title: string; description: string }[];
+  learnings?: string[];
 };
 
 export const projects: Project[] = [
@@ -88,6 +89,11 @@ export const projects: Project[] = [
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
     ],
+    learnings: [
+      "Enterprise users value data density and hierarchy over generous whitespace; finding that precise balance is critical.",
+      "Progressive disclosure is essential when dealing with complex, multi-layered analytics to prevent cognitive overload.",
+      "Designing for both the 'quick glance' executive and the 'deep dive' analyst requires distinct, yet connected pathways."
+    ],
   },
   {
     id: "my-vetry-tamil-nadu",
@@ -144,6 +150,11 @@ export const projects: Project[] = [
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
     ],
+    learnings: [
+      "Designing for a bilingual audience requires flexible UI components that gracefully handle significant variations in text length.",
+      "Trust in civic tech hinges on absolute transparency; showing the exact status of a request builds more trust than a polished UI.",
+      "Accessibility goes beyond screen readers—it includes plain language, cultural context, and clear visual hierarchy for diverse demographics."
+    ],
   },
   {
     id: "whatsapp-scheduler",
@@ -196,6 +207,11 @@ export const projects: Project[] = [
       { title: "Ideate", description: "Sketches, information architecture and low-fidelity flows explored." },
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
+    ],
+    learnings: [
+      "When adding to an ecosystem as established as WhatsApp, respecting existing mental models is non-negotiable.",
+      "Frictionless discovery is better than onboarding tours; hiding the feature behind a natural long-press yielded 100% success in testing.",
+      "Edge cases in messaging (time zones, editing post-schedule, cancellations) are where the true complexity of the UX lies."
     ],
   },
   {
@@ -250,6 +266,11 @@ export const projects: Project[] = [
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
     ],
+    learnings: [
+      "In wellness apps, reducing the daily logging friction to under 30 seconds is the key determinant of long-term retention.",
+      "Personalization cannot just be a gimmick; tailoring the core UI to the user's specific hair porosity created a deeply engaging experience.",
+      "Visualizing slow progress requires celebrating micro-wins to keep users motivated over months, not days."
+    ],
   },
   {
     id: "civic-voice",
@@ -303,6 +324,11 @@ export const projects: Project[] = [
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
     ],
+    learnings: [
+      "In civic reporting, 'time-to-submit' is the most critical metric; removing mandatory text fields for photos/pins tripled completion rates.",
+      "Public accountability drives engagement; allowing neighbours to upvote and follow issues created a sense of community ownership.",
+      "Government interfaces must handle failure states gracefully—telling a user 'we are delayed' is much better than silence."
+    ],
   },
   {
     id: "medislot",
@@ -355,6 +381,11 @@ export const projects: Project[] = [
       { title: "Ideate", description: "Sketches, information architecture and low-fidelity flows explored." },
       { title: "Prototype", description: "High-fidelity UI system, interactions and clickable prototype in Figma." },
       { title: "Test & Iterate", description: "Usability testing with target users; refinement of flows and visual hierarchy." },
+    ],
+    learnings: [
+      "Healthcare UX requires immense empathy; minimizing cognitive load during stressful booking scenarios directly impacts task success.",
+      "Trust is fragile; surfacing real-time slot availability rather than 'requesting a slot' was the highest-rated feature in user testing.",
+      "The user journey doesn't end at booking; designing the pre-visit preparation phase significantly reduced anxiety and hospital wait times."
     ],
   },
 ];

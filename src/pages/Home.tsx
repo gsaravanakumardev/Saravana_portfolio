@@ -48,13 +48,13 @@ export default function Home() {
     setQuoteIndex((i) => (i + 1) % designQuotes.length);
   }, []);
 
-  const featuredProjects = projects.slice(0, 3);
+  const featuredProjects = projects.slice(0, 4);
 
   return (
     <div className="min-h-screen">
 
       {/* ── Hero ── */}
-      <section className="max-w-5xl mx-auto px-6 py-10 md:py-10 flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
+      <section className="max-w-7xl mx-auto px-6 py-10 md:py-10 flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
         <div className="flex-1 space-y-6">
           <motion.div
             initial={{ opacity: 0, y: 24 }}
@@ -125,7 +125,7 @@ export default function Home() {
       </section>
 
       {/* ── Words I Design By ── */}
-      {/* <section className="max-w-5xl mx-auto px-6 py-10 border-t border-border">
+      {/* <section className="max-w-7xl mx-auto px-6 py-10 border-t border-border">
         <div className="flex items-center justify-between mb-8">
           <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Words I Design By</p>
           <div className="flex items-center gap-2">
@@ -182,7 +182,7 @@ export default function Home() {
       </section> */}
 
       {/* ── Portfolio - 3 Featured Works ── */}
-      <section className="max-w-5xl mx-auto px-6 py-10 border-t border-border">
+      <section className="max-w-7xl mx-auto px-6 py-10 border-t border-border">
         <div className="flex items-end justify-between mb-12">
           <div>
             <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-3">Portfolio</p>

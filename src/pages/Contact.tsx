@@ -47,7 +47,7 @@ export default function Contact() {
 
   return (
     <div className="min-h-screen">
-      <section className="max-w-5xl mx-auto px-6 py-20">
+      <section className="max-w-7xl mx-auto px-6 py-20">
 
         <motion.div
           initial={{ opacity: 0, y: 20 }}

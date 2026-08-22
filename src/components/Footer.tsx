@@ -5,8 +5,8 @@ import { Mail } from "lucide-react";
 
 export function Footer() {
   return (
-    <footer className="w-full bg-secondary mt-20 py-16 border-t border-border">
-      <div className="max-w-5xl mx-auto px-6 text-center">
+    <footer className="w-full bg-secondary py-12 border-t border-border">
+      <div className="max-w-7xl mx-auto px-6 text-center">
         <h2 className="font-serif text-3xl text-foreground mb-3" style={{ fontWeight: 400 }}>
           Let's connect!
         </h2>
@@ -50,6 +50,3 @@ export function Footer() {
     </footer>
   );
 }
-
-
-
