@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import { Montserrat } from "next/font/google";
-import localFont from "next/font/local";
+import { Montserrat, Bricolage_Grotesque } from "next/font/google";
 import "./globals.css";
 import { Providers } from "@/components/Providers";
 import { Navbar } from "@/components/Navbar";
@@ -12,16 +11,8 @@ const montserrat = Montserrat({
   variable: "--app-font-sans",
 });
 
-const eulogyDemo = localFont({
-  src: [
-    { path: "../fonts/eulogy-demo.thin.ttf", weight: "100", style: "normal" },
-    { path: "../fonts/eulogy-demo.extra-light.ttf", weight: "200", style: "normal" },
-    { path: "../fonts/eulogy-demo.light.ttf", weight: "300", style: "normal" },
-    { path: "../fonts/eulogy-demo.regular.ttf", weight: "400", style: "normal" },
-    { path: "../fonts/eulogy-demo.medium.ttf", weight: "500", style: "normal" },
-    { path: "../fonts/eulogy-demo.semi-bold.ttf", weight: "600", style: "normal" },
-    { path: "../fonts/eulogy-demo.bold.ttf", weight: "700", style: "normal" },
-  ],
+const bricolage = Bricolage_Grotesque({
+  subsets: ["latin"],
   variable: "--app-font-serif",
 });
 
@@ -38,7 +29,7 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body
-        className={`${montserrat.variable} ${eulogyDemo.variable} font-sans antialiased bg-background text-foreground`}
+        className={`${montserrat.variable} ${bricolage.variable} font-sans antialiased bg-background text-foreground`}
       >
         <Providers>
           <div className="min-h-[100dvh] flex flex-col relative">

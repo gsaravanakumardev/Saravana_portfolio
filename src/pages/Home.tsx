@@ -96,18 +96,13 @@ export default function Home() {
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.25 }}
+            transition={{ duration: 0.8, delay: 0.6, ease: [0.16, 1, 0.3, 1] }}
             className="flex items-center gap-3"
           >
             <Link href="/portfolio"
-              className="inline-flex items-center gap-2 bg-primary text-primary-foreground text-sm font-medium px-6 py-3 hover:opacity-90 transition-opacity"
+              className="inline-flex items-center gap-2 bg-primary text-primary-foreground rounded-md text-sm font-medium px-6 py-3 hover:opacity-90 transition-opacity"
             >
               View Portfolio <ArrowRight size={15} />
-            </Link>
-            <Link href="/contact"
-              className="inline-flex items-center gap-2 border border-border text-foreground text-sm font-medium px-6 py-3 hover:border-primary hover:text-primary transition-colors"
-            >
-              Get in Touch
             </Link>
           </motion.div>
         </div>

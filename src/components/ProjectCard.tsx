@@ -32,6 +32,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
                 src={project.mockImage}
                 alt={project.title}
                 fill
+                sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 className="object-contain w-auto h-full py-6"
               />
 
@@ -71,7 +72,7 @@ export function ProjectCard({ project, index }: ProjectCardProps) {
           </p>
 
           {/* CTA button */}
-          <span className="inline-flex items-center gap-2 border border-foreground/30 text-foreground text-sm font-medium px-5 py-2.5 hover:border-primary hover:text-primary transition-colors">
+          <span className="inline-flex items-center gap-2 border border-foreground/30 rounded-md text-foreground text-sm font-medium px-5 py-2.5 hover:border-primary hover:text-primary transition-colors">
             View Case Study <ArrowRight size={13} />
           </span>
         </div>

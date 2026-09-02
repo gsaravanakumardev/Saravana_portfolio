@@ -8,10 +8,10 @@ import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
 const navLinks = [
-  { href: "/portfolio", label: "Portfolio" },
+  { href: "/", label: "Home" },
+  { href: "/portfolio", label: "Work" },
   { href: "/about", label: "About" },
-  // { href: "/articles", label: "Articles" },
-  { href: "/contact", label: "Contact" },
+  // { href: "/articles", label: "Writing" },
 ];
 
 export function Navbar() {
@@ -61,7 +61,7 @@ export function Navbar() {
             <Link
               key={href}
               href={href}
-              className={`text-sm font-medium transition-all px-4 py-2 rounded-full ${isActive(href)
+              className={`text-sm font-medium transition-all px-4 py-2 rounded-md ${isActive(href)
                 ? "bg-primary text-primary-foreground"
                 : "text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm"
                 }`}
@@ -72,7 +72,7 @@ export function Navbar() {
           ))}
           <button
             onClick={toggleTheme}
-            className="ml-3 p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
+            className="ml-3 p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
             aria-label="Toggle theme"
           >
             {theme === "light" ? <Moon size={17} /> : <Sun size={17} />}
@@ -83,7 +83,7 @@ export function Navbar() {
         <div className="flex md:hidden items-center gap-2 z-50">
           <button
             onClick={toggleTheme}
-            className="p-2 rounded-full text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
+            className="p-2 rounded-md text-muted-foreground hover:text-foreground hover:bg-white dark:hover:bg-white/10 hover:shadow-sm transition-all"
             aria-label="Toggle theme"
           >
             {theme === "light" ? <Moon size={20} /> : <Sun size={20} />}

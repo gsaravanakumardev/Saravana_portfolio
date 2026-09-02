@@ -6,21 +6,22 @@ const experiences = [
     company: "DesignPettai",
     period: "Oct 2024 – Present",
     description: [
-      "Designed intuitive web and mobile user interfaces using Figma, ensuring seamless user experiences aligned with business objectives.",
-      "Created user flows, wireframes, high-fidelity mockups, and interactive prototypes to validate design concepts and improve usability.",
-      "Conducted UX research and translated user needs and stakeholder requirements into scalable, user-centered design solutions.",
-      "Collaborated closely with developers, product teams, and stakeholders to deliver responsive, accessible, and impact digital products."
+      "Designed intuitive web and mobile interfaces using Figma, applying user-centered design principles to improve usability and task completion.",
+      "Conducted user research and user interviews to understand user needs, pain points, behaviors, and expectations.",
+      "Created user flows, information architecture, wireframes, high-fidelity mockups, and interactive prototypes to communicate and validate design solutions.",
+      "Facilitated usability testing sessions, gathered user feedback, and iterated designs based on usability findings and stakeholder input.",
+      "Collaborated closely with developers, product teams, and stakeholders to ensure design feasibility and accurate implementation."
     ],
   },
   {
     role: "Software Developer",
-    company: "Gove.co, Tirunelveli",
+    company: "Gove.co",
     period: "Jun 2023 – Jun 2024",
     description: [
-      "Collaborated with clients and stakeholders to gather requirements and translate business needs into effective software solutions.",
-      "Developed and maintained databases and business logic using Microsoft SQL Server to support enterprise applications.",
-      "Participated in application development, testing, debugging, and optimization to improve system performance and reliability.",
-      "Worked closely with cross-functional teams to deliver scalable solutions aligned with client objectives and business goals."
+      "Collaborated with clients and stakeholders to understand business requirements and translate them into effective digital solutions.",
+      "Worked closely with cross-functional teams to support user-focused application development and improve overall product usability.",
+      "Contributed to application development, testing, debugging, and optimization to improve system performance and reliability.",
+      "Collaborated with development teams to deliver scalable solutions aligned with business and user requirements."
     ],
   },
 ];
@@ -32,8 +33,8 @@ const skillCategories = [
         <circle cx="12" cy="12" r="10" /><path d="M12 8v4l3 3" />
       </svg>
     ),
-    title: "Core Skills",
-    skills: ["User Experience Design", "User Interface Design", "Design System Creation", "User Research Methods", "Interactive Prototyping", "Wireframing & Testing", "Responsive Product Design", "React Development", "Component Architecture", "Tailwind CSS"],
+    title: "Core UX Skills",
+    skills: ["User Experience Design", "User-Centered Design", "User Research", "User Interviews", "Usability Testing", "Information Architecture"],
   },
   {
     icon: (
@@ -42,8 +43,8 @@ const skillCategories = [
         <rect x="14" y="14" width="7" height="7" /><rect x="3" y="14" width="7" height="7" />
       </svg>
     ),
-    title: "Tools",
-    skills: ["Figma", "FigJam", "VS Code", "GitHub"],
+    title: "Design & Prototyping",
+    skills: ["User Flows", "Wireframing", "Prototyping", "Interaction Design", "Visual Design", "Design Systems"],
   },
   {
     icon: (
@@ -51,8 +52,8 @@ const skillCategories = [
         <path d="M12 2L2 7l10 5 10-5-10-5z" /><path d="M2 17l10 5 10-5" /><path d="M2 12l10 5 10-5" />
       </svg>
     ),
-    title: "Motion",
-    skills: ["Framer", "GSAP"],
+    title: "Methods & Tools",
+    skills: ["Accessibility (WCAG)", "Design Thinking", "Responsive Design", "Figma", "FigJam"],
   },
 ];
 
@@ -126,7 +127,10 @@ export default function About() {
             <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase">Moving Forward</p>
             <h3 className="text-2xl md:text-3xl font-serif text-foreground" style={{ fontWeight: 400 }}>Ready to make an impact</h3>
             <p className="text-muted-foreground font-light leading-relaxed text-base max-w-3xl">
-              I am eager to bridge the gap between design and development, leveraging my UI/UX skills alongside my technical background. I thrive in cross-functional environments where creative concepts are translated into clean, performant code. My ultimate goal is to build cohesive, user-centered digital products that not only look beautiful but function flawlessly and meet business objectives.
+              User Experience Designer with 2+ years of experience designing user-centered web and mobile experiences.
+              Skilled in user research, user interviews, information architecture, user flows, wireframing, prototyping,
+              usability testing, and interaction design. Experienced in collaborating with developers, product teams, and
+              stakeholders to translate user needs into intuitive, accessible, and scalable digital experiences.
             </p>
             <div className="pt-2">
               <a
@@ -134,7 +138,7 @@ export default function About() {
                 download="Saravanan_Resume.pdf"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 border border-border text-foreground text-sm font-medium px-6 py-3 hover:border-primary hover:text-primary transition-colors"
+                className="inline-flex items-center gap-2 border border-border rounded-md text-foreground text-sm font-medium px-6 py-3 hover:border-primary hover:text-primary transition-colors"
               >
                 Download Resume
                 <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>
