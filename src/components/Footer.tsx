@@ -11,13 +11,14 @@ export function Footer() {
   const handleSayHi = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
+    const reachId = formData.get("reachId") as string;
     const message = formData.get("message") as string;
 
     try {
       const res = await fetch("/api/sayhi", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ reachId, message }),
       });
 
       if (res.ok) {
@@ -40,20 +41,29 @@ export function Footer() {
           Feel free to get in touch for collaborations or to just say hi!
         </p>
 
-        <form onSubmit={handleSayHi} className="flex max-w-sm mx-auto items-stretch mb-8 shadow-sm rounded-md">
+        <form onSubmit={handleSayHi} className="flex flex-col max-w-md mx-auto gap-3 mb-8">
           <input
             type="text"
-            name="message"
-            placeholder="Say Hi..."
+            name="reachId"
+            placeholder="Your email, phone, LinkedIn, or Instagram..."
             required
-            className="flex-1 px-4 py-3 bg-background border border-r-0 border-border rounded-l-md text-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all z-10"
+            className="w-full px-4 py-3 bg-background border border-border rounded-md text-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all"
           />
-          <button
-            type="submit"
-            className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground text-sm font-medium border border-primary rounded-r-md hover:opacity-90 transition-opacity whitespace-nowrap"
-          >
-            {sent ? "Sent!" : "Send"} <Send size={15} />
-          </button>
+          <div className="flex items-stretch shadow-sm rounded-md">
+            <input
+              type="text"
+              name="message"
+              placeholder="Say Hi..."
+              required
+              className="flex-1 px-4 py-3 bg-background border border-r-0 border-border rounded-l-md text-foreground text-sm focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary transition-all z-10"
+            />
+            <button
+              type="submit"
+              className="flex items-center gap-2 px-6 py-3 bg-primary text-primary-foreground text-sm font-medium border border-primary rounded-r-md hover:opacity-90 transition-opacity whitespace-nowrap"
+            >
+              {sent ? "Sent!" : "Send"} <Send size={15} />
+            </button>
+          </div>
         </form>
 
         <div className="flex items-center justify-center gap-2 mt-1">
