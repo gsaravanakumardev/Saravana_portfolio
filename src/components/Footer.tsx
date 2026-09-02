@@ -12,11 +12,22 @@ export function Footer() {
     e.preventDefault();
     const formData = new FormData(e.currentTarget);
     const message = formData.get("message") as string;
-    
-    // Simulate or send message
-    setSent(true);
-    e.currentTarget.reset();
-    setTimeout(() => setSent(false), 3000);
+
+    try {
+      const res = await fetch("/api/sayhi", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message }),
+      });
+
+      if (res.ok) {
+        setSent(true);
+        e.currentTarget.reset();
+        setTimeout(() => setSent(false), 3000);
+      }
+    } catch (error) {
+      console.error("Failed to send message:", error);
+    }
   };
 
   return (
