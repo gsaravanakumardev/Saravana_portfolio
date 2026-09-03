@@ -421,7 +421,7 @@ export default function CaseStudy() {
               <div
                 key={i}
                 className="flex items-start gap-3 px-3 py-2.5 rounded-lg"
-                style={{ borderLeft: `2px solid ${project.primaryColor}` }}
+                style={{ border: `2px solid ${project.primaryColor}` }}
               >
                 <span
                   className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-1.5"
