@@ -9,7 +9,7 @@
 //   { href: "https://github.com/gsaravanakumardev", label: "GitHub", Icon: SiGithub },
 //   { href: "https://www.linkedin.com/in/saravana-design/", label: "LinkedIn", Icon: FaLinkedin },
 //   { href: "https://www.behance.net/saravanan_design", label: "Behance", Icon: SiBehance },
-//   { href: "https://dribbble.com/saravananakumar", label: "Dribbble", Icon: SiDribbble },
+//   { href: "https://dribbble.com/saravanan_design", label: "Dribbble", Icon: SiDribbble },
 // ];
 
 // export function Footer() {
@@ -133,8 +133,8 @@ const CONTACTS = [
   { label: "Email", value: "gsaravanakumar1101@gmail.com", href: "mailto:gsaravanakumar1101@gmail.com" },
   // { label: "GitHub", value: "github.com/gsaravanakumardev", href: "https://github.com/gsaravanakumardev" },
   { label: "LinkedIn", value: "linkedin.com/in/saravana-design", href: "https://www.linkedin.com/in/saravana-design/" },
-  // { label: "Behance", value: "behance.net/saravanan_design", href: "https://www.behance.net/saravanan_design" },
-  { label: "Dribbble", value: "dribbble.com/saravananakumar", href: "https://dribbble.com/saravananakumar" },
+  { label: "Behance", value: "behance.net/saravanan_design", href: "https://www.behance.net/saravanan_design" },
+  { label: "Dribbble", value: "dribbble.com/saravananakumar", href: "https://dribbble.com/saravanan_design" },
 ];
 
 export function Footer() {
