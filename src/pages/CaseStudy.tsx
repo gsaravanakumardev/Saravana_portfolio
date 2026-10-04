@@ -6,17 +6,23 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import { projects, Project } from "@/data/projects";
 import { ProjectCard } from "@/components/ProjectCard";
-import { ArrowLeft, ExternalLink, LayoutTemplate, CheckCircle2, Zap, Target, ArrowRight } from "lucide-react";
+import {
+  ArrowLeft,
+  ExternalLink,
+  CheckCircle2,
+  Zap,
+  Target,
+  ArrowRight,
+  Sparkles,
+  Lightbulb,
+  Check,
+  Layers,
+  Calendar,
+  User,
+  Briefcase,
+  Folder
+} from "lucide-react";
 import { SiBehance } from "react-icons/si";
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 16 },
-  show: (i: number) => ({
-    opacity: 1,
-    y: 0,
-    transition: { delay: i * 0.06, duration: 0.45, ease: [0.22, 1, 0.36, 1] as const },
-  }),
-};
 
 export default function CaseStudy() {
   const params = useParams<{ id: string }>();
@@ -29,7 +35,6 @@ export default function CaseStudy() {
     if (found) {
       setProject(found);
       window.scrollTo(0, 0);
-      // Pick 2 other projects
       const others = projects.filter((p) => p.id !== id).slice(0, 2);
       setMoreProjects(others);
     }
@@ -49,74 +54,88 @@ export default function CaseStudy() {
   }
 
   return (
-    <div className="">
+    <div className="min-h-screen pt-8 pb-20 bg-[#FCFAF8]">
+      <div className="max-w-7xl mx-auto px-6 space-y-10">
 
-      {/* ══════════════════════════════════════════
-          DESKTOP — Bento Grid
-      ══════════════════════════════════════════ */}
-      <div className="hidden lg:block px-6 py-10 max-w-7xl mx-auto">
-        <div
-          className="grid grid-cols-12 gap-4"
-          style={{ gridTemplateRows: "520px minmax(300px, auto) minmax(300px, auto) minmax(150px, auto)" }}
+        {/* Back Link */}
+        <Link
+          href="/portfolio"
+          className="inline-flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
         >
+          <ArrowLeft size={16} /> Back to Portfolio
+        </Link>
 
-          {/* A — Project Hero */}
-          <motion.div
-            custom={0} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-4 row-span-1 rounded-2xl bg-card border border-border flex flex-col p-7 min-h-0 overflow-hidden "
-            style={{ borderTop: `3px solid ${project.primaryColor}` }}
-          >
-            {/* <Link
-              href="/portfolio"
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-muted-foreground hover:text-foreground transition-colors mb-6 w-fit"
-            >
-              <ArrowLeft size={14} /> Back to Portfolio
-            </Link> */}
+        {/* 1. Header Section */}
+        <header className="space-y-6">
+          <div className="flex flex-wrap gap-2">
+            {project.tags.map((tag) => (
+              <span
+                key={tag}
+                className="text-xs font-semibold px-3 py-1 rounded-full bg-[#E8EEED] text-[#4A6B6C]"
+              >
+                {tag}
+              </span>
+            ))}
+          </div>
 
-            <div className="flex flex-wrap gap-1.5 mb-4">
-              {project.tags.map((tag) => (
-                <span
-                  key={tag}
-                  className="text-[10px] font-bold tracking-widest uppercase py-1 px-2.5 rounded-full border border-border text-muted-foreground"
-                >
-                  {tag}
-                </span>
-              ))}
+          <h1 className="font-serif text-4xl md:text-7xl text-foreground tracking-tight leading-tight">
+            {project.title}
+          </h1>
+
+          <p className="text-lg md:text-xl text-[#333] font-medium leading-relaxed max-w-3xl">
+            {project.description}
+          </p>
+
+          {/* Quick Info Pastel Cards */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4 text-sm mt-8">
+            {/* Pastel Pink */}
+            <div className="flex justify-between items-start bg-[#FCE8ED] p-5 rounded-2xl border-2 border-[#F9C3D3]">
+              <div className="pr-2">
+                <span className="text-[11px] text-[#B7536A] block uppercase tracking-widest font-bold mb-1.5">Role</span>
+                <span className="font-semibold text-[#4A2630] leading-snug block">{project.role}</span>
+              </div>
+              <User className="text-[#B7536A] shrink-0" size={24} />
             </div>
 
-            <h1
-              className="font-serif leading-[1.1] mb-3 text-foreground"
-              style={{ fontWeight: 400, fontSize: "clamp(1.75rem, 2.4vw, 2.5rem)" }}
-            >
-              {project.title}
-            </h1>
-            <p className="text-sm text-muted-foreground font-light leading-relaxed mb-6">
-              {project.description}
-            </p>
-
-            <div className="grid grid-cols-2 gap-x-4 gap-y-4 border-t border-border pt-5 mt-auto">
-              {[
-                { label: "Role", value: project.role },
-                { label: "Category", value: project.category },
-                { label: "Client", value: project.client },
-                { label: "Year", value: project.year },
-              ].map(({ label, value }) => (
-                <div key={label}>
-                  <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-1">{label}</p>
-                  <p className="text-sm font-medium text-foreground leading-tight">{value}</p>
-                </div>
-              ))}
+            {/* Pastel Lavender */}
+            <div className="flex justify-between items-start bg-[#EAE6F5] p-5 rounded-2xl border-2 border-[#D5CBEA]">
+              <div className="pr-2">
+                <span className="text-[11px] text-[#694E96] block uppercase tracking-widest font-bold mb-1.5">Client</span>
+                <span className="font-semibold text-[#2D2142] leading-snug block">{project.client}</span>
+              </div>
+              <Briefcase className="text-[#694E96] shrink-0" size={24} />
             </div>
 
-            <div className="flex gap-2 mt-5">
+            {/* Pastel Orange */}
+            <div className="flex justify-between items-start bg-[#FDECDA] p-5 rounded-2xl border-2 border-[#FAD0A8]">
+              <div className="pr-2">
+                <span className="text-[11px] text-[#B56725] block uppercase tracking-widest font-bold mb-1.5">Category</span>
+                <span className="font-semibold text-[#472A11] leading-snug block">{project.category}</span>
+              </div>
+              <Folder className="text-[#B56725] shrink-0" size={24} />
+            </div>
+
+            {/* Pastel Green */}
+            <div className="flex justify-between items-start bg-[#E4F2E7] p-5 rounded-2xl border-2 border-[#C2E3CA]">
+              <div className="pr-2">
+                <span className="text-[11px] text-[#427A52] block uppercase tracking-widest font-bold mb-1.5">Year</span>
+                <span className="font-semibold text-[#1C3623] leading-snug block">{project.year}</span>
+              </div>
+              <Calendar className="text-[#427A52] shrink-0" size={24} />
+            </div>
+          </div>
+
+          {/* Action Links */}
+          {(project.prototypeUrl || project.behanceUrl) && (
+            <div className="flex gap-4 pt-2">
               {project.prototypeUrl && (
                 <a
                   href={project.prototypeUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 bg-foreground text-background text-xs font-semibold px-3.5 py-2.5 rounded-full hover:opacity-80 transition-opacity"
+                  className="inline-flex items-center gap-2 bg-[#2D2B2A] text-[#FAF8F5] text-sm font-medium px-6 py-3 rounded-full hover:bg-[#423F3D] transition-colors"
                 >
-                  <ExternalLink size={12} /> Prototype
+                  <ExternalLink size={16} /> View Prototype
                 </a>
               )}
               {project.behanceUrl && (
@@ -124,373 +143,150 @@ export default function CaseStudy() {
                   href={project.behanceUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 border border-border text-foreground text-xs font-semibold px-3.5 py-2.5 rounded-full hover:border-primary hover:text-primary transition-colors"
+                  className="inline-flex items-center gap-2 bg-[#EAE5DD] text-[#2D2B2A] text-sm font-medium px-6 py-3 rounded-full hover:bg-[#E0D8CD] transition-colors"
                 >
-                  <SiBehance size={13} /> Behance
+                  <SiBehance size={16} /> Read on Behance
                 </a>
               )}
             </div>
-          </motion.div>
+          )}
+        </header>
 
-          {/* B — Mock Image */}
-          <motion.div
-            custom={1} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-8 row-span-1 rounded-2xl border border-border overflow-hidden flex items-center justify-center relative "
-            style={{ backgroundColor: project.secondaryColor }}
-          >
-            {project.mockImage ? (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={project.mockImage}
-                alt={project.title}
-                className="w-full h-full object-contain p-6"
-              />
-            ) : (
-              <>
-                <div className="w-1/2 h-1/2 absolute blur-[120px] opacity-30" style={{ backgroundColor: project.primaryColor }} />
-                <LayoutTemplate size={64} className="text-white/20 relative z-10" />
-              </>
-            )}
-            <div className="absolute bottom-0 left-0 right-0 h-1 z-10" style={{ backgroundColor: project.primaryColor }} />
-          </motion.div>
-
-          {/* C & D — Overview & Problem */}
-          <motion.div
-            custom={2} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-6 row-span-1 rounded-2xl bg-card border border-border flex flex-col p-6 min-h-0  space-y-6"
-          >
-            {/* Overview */}
-            <div>
-              <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-3">Overview</p>
-              <p className="text-sm text-foreground/80 font-light leading-relaxed">
-                {project.overview}
-              </p>
+        {/* 2. Hero Image FIRST */}
+        <section className="relative w-full aspect-[16/9] md:aspect-[21/9] rounded-3xl overflow-hidden bg-card border border-border shadow-sm flex items-center justify-center">
+          {project.mockImage ? (
+            <Image
+              src={project.mockImage}
+              alt={project.title}
+              fill
+              className="object-contain p-4 md:p-12"
+              priority
+            />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center text-muted-foreground">
+              <Layers size={64} />
             </div>
+          )}
+        </section>
 
-            {/* Problem */}
-            <div>
-              <div className="flex items-center gap-2 mb-4">
-                <span
-                  className="inline-flex items-center justify-center w-7 h-7 rounded-lg flex-shrink-0"
-                  style={{ backgroundColor: project.primaryColor + "1A" }}
-                >
-                  <Target size={13} style={{ color: project.primaryColor }} />
-                </span>
-                <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">The Problem</p>
-              </div>
-              <div className="border-l-2 pl-4" style={{ borderColor: project.primaryColor }}>
-                <p className="text-sm text-foreground font-medium leading-relaxed">{project.problem}</p>
-              </div>
+        {/* 3. Pastel Content Layout */}
+
+        {/* Overview & Problem */}
+        <div className="flex flex-col gap-8">
+          {/* Overview Section - Pastel Sage/Green */}
+          <section className="bg-[#E4EDE3] p-8 md:p-10 rounded-3xl space-y-4 border-2 border-[#D1E0D0]">
+            <div className="flex items-center gap-3 text-[#3B543B]">
+              <Sparkles size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">Overview</h2>
             </div>
-          </motion.div>
+            <p className="text-base md:text-lg text-[#333] font-medium leading-relaxed">
+              {project.overview}
+            </p>
+          </section>
 
-          {/* E — Goals */}
-          <motion.div
-            custom={4} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-6 row-span-1 rounded-2xl bg-card border border-border flex flex-col p-6 min-h-0 overflow-hidden "
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span
-                className="inline-flex items-center justify-center w-7 h-7 rounded-lg flex-shrink-0"
-                style={{ backgroundColor: project.primaryColor + "1A" }}
-              >
-                <CheckCircle2 size={13} style={{ color: project.primaryColor }} />
-              </span>
-              <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Goals</p>
+          {/* Problem Section - Pastel Coral/Peach */}
+          <section className="bg-[#F5E6DF] p-8 md:p-10 rounded-3xl space-y-4 border-2 border-[#EACEC1]">
+            <div className="flex items-center gap-3 text-[#8A4A3A]">
+              <Target size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">The Problem</h2>
             </div>
+            <p className="text-base md:text-lg text-[#333] font-semibold leading-relaxed">
+              {project.problem}
+            </p>
+          </section>
+        </div>
 
-            <ul className="flex-1 space-y-1.5">
-              {project.goals.map((goal, i) => (
-                <li
-                  key={i}
-                  className="group flex items-start gap-2.5 px-2 py-1.5 rounded-lg transition-colors"
-                  style={{ backgroundColor: "transparent" }}
-                  onMouseEnter={e => (e.currentTarget.style.backgroundColor = project.primaryColor + "0D")}
-                  onMouseLeave={e => (e.currentTarget.style.backgroundColor = "transparent")}
-                >
-                  <span
-                    className="flex-shrink-0 w-5 h-5 rounded-md text-[12px]  flex items-center justify-center mt-0.5"
-                    style={{ backgroundColor: project.primaryColor + "1A", color: project.primaryColor }}
-                  >
-                    {i + 1}
-                  </span>
-                  <span className="text-[13px] text-foreground/75 font-normal leading-snug flex-1">{goal}</span>
+        {/* Goals & Key Features */}
+        <div className="flex flex-col gap-8">
+          {/* Goals Section - Pastel Warm Sand */}
+          <section className="bg-[#F2E8DF] p-8 md:p-10 rounded-3xl space-y-6 border-2 border-[#E6D1C1]">
+            <div className="flex items-center gap-3 text-[#7A5B45]">
+              <CheckCircle2 size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">Goals</h2>
+            </div>
+            <ul className="space-y-4">
+              {project.goals?.map((goal, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <Check className="text-[#7A5B45] shrink-0 mt-1" size={20} />
+                  <span className="text-base text-[#333] leading-relaxed font-medium">{goal}</span>
                 </li>
               ))}
             </ul>
-          </motion.div>
+          </section>
 
-          {/* F — Features */}
-          <motion.div
-            custom={5} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-6 row-span-1 rounded-2xl bg-card border border-border flex flex-col p-6 min-h-0 overflow-hidden "
-          >
-            <div className="flex items-center gap-2 mb-4">
-              <span
-                className="inline-flex items-center justify-center w-7 h-7 rounded-lg flex-shrink-0"
-                style={{ backgroundColor: project.primaryColor + "1A" }}
-              >
-                <Zap size={13} style={{ color: project.primaryColor }} />
-              </span>
-              <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Key Features</p>
+          {/* Key Features Section - Pastel Soft Blue */}
+          <section className="bg-[#E4EEF5] p-8 md:p-10 rounded-3xl space-y-6 border-2 border-[#C9DCEB]">
+            <div className="flex items-center gap-3 text-[#39566B]">
+              <Zap size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">Key Features</h2>
             </div>
-
-            <div className="flex-1 space-y-1.5">
-              {project.features.map((feature, i) => (
-                <div
-                  key={i}
-                  className="group flex items-start gap-2.5 px-3 py-2 rounded-lg border border-transparent transition-all"
-                  style={{ borderLeftColor: project.primaryColor + "55", borderLeftWidth: "2px" }}
-                  onMouseEnter={e => {
-                    (e.currentTarget as HTMLDivElement).style.backgroundColor = project.primaryColor + "0D";
-                    (e.currentTarget as HTMLDivElement).style.borderLeftColor = project.primaryColor;
-                  }}
-                  onMouseLeave={e => {
-                    (e.currentTarget as HTMLDivElement).style.backgroundColor = "transparent";
-                    (e.currentTarget as HTMLDivElement).style.borderLeftColor = project.primaryColor + "55";
-                  }}
-                >
-                  <span
-                    className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-1.5"
-                    style={{ backgroundColor: project.primaryColor }}
-                  />
-                  <span className="text-[13px] text-foreground/80 font-normal leading-snug flex-1">{feature}</span>
-                </div>
+            <ul className="space-y-4">
+              {project.features?.map((feature, i) => (
+                <li key={i} className="flex items-start gap-3">
+                  <Sparkles className="text-[#39566B] shrink-0 mt-1" size={20} />
+                  <span className="text-base text-[#333] leading-relaxed font-medium">{feature}</span>
+                </li>
               ))}
-            </div>
-          </motion.div>
+            </ul>
+          </section>
+        </div>
 
-          {/* G — Outcome + Process */}
-          <motion.div
-            custom={6} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-6 row-span-1 rounded-2xl flex flex-col p-6 min-h-0 overflow-hidden "
-            style={{ backgroundColor: project.primaryColor }}
-          >
-            <p className="text-[10px] font-bold tracking-widest uppercase mb-3" style={{ color: "rgba(255,255,255,0.65)" }}>
-              Outcome
-            </p>
-            <p className="text-sm font-medium leading-relaxed text-white flex-1">
+        {/* Outcome Section - Pastel Muted Yellow/Gold */}
+        {project.outcome && (
+          <section className="bg-[#F5EFD7] p-8 md:p-12 rounded-3xl space-y-4 border-2 border-[#E8DDB1]">
+            <div className="flex items-center gap-3 text-[#735D20]">
+              <CheckCircle2 size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">Outcome</h2>
+            </div>
+            <p className="text-xl md:text-2xl font-serif text-[#333] font-medium leading-relaxed">
               {project.outcome}
             </p>
-            <div className="mt-4 pt-4 border-t border-white/20 flex-shrink-0">
-              <p className="text-[10px] font-bold tracking-widest uppercase mb-2" style={{ color: "rgba(255,255,255,0.5)" }}>
-                Process
-              </p>
-              <div className="flex flex-wrap gap-1.5">
-                {project.process.map((step, i) => (
-                  <span key={i} className="text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/30 text-white/85">
-                    {step.title}
-                  </span>
-                ))}
-              </div>
-            </div>
-          </motion.div>
+          </section>
+        )}
 
-          {/* H — What I Learned */}
-          <motion.div
-            custom={7} initial="hidden" animate="show" variants={fadeUp}
-            className="col-span-12 row-span-1 rounded-2xl bg-card border border-border p-6"
-          >
-            <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-6">What I Learned</p>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-              {(project.learnings || [
-                "Always test with real users early in the design process to validate core assumptions.",
-                "Maintaining a consistent design system significantly speeds up development handoff.",
-                "Balancing aesthetic appeal with practical usability is key for complex interfaces."
-              ]).slice(0, 3).map((learning, i) => (
-                <div key={i} className="flex flex-col gap-2">
-                  <span
-                    className="text-2xl font-serif opacity-40"
-                    style={{ color: project.primaryColor }}
-                  >
-                    0{i + 1}
-                  </span>
-                  <p className="text-sm text-foreground/80 leading-relaxed">{learning}</p>
+        {/* Learnings Section - Pastel Soft Lavender */}
+        {project.learnings && project.learnings.length > 0 && (
+          <section className="bg-[#EBE7F2] p-8 md:p-12 rounded-3xl space-y-6 border-2 border-[#D6CBE8]">
+            <div className="flex items-center gap-3 text-[#584873]">
+              <Lightbulb size={24} />
+              <h2 className="text-2xl md:text-3xl font-serif">Key Learnings</h2>
+            </div>
+            <div className="grid md:grid-cols-3 gap-6">
+              {project.learnings.slice(0, 3).map((learning, i) => (
+                <div key={i} className="flex items-start gap-3 bg-white/70 p-5 rounded-2xl border border-white">
+                  <Lightbulb className="text-[#584873] shrink-0 mt-0.5" size={20} />
+                  <p className="text-sm text-[#333] font-medium leading-relaxed">{learning}</p>
                 </div>
               ))}
             </div>
-          </motion.div>
-        </div>
+          </section>
+        )}
+
       </div>
 
-      {/* ══════════════════════════════════════════
-          MOBILE — Stacked Cards
-      ══════════════════════════════════════════ */}
-      <div className="lg:hidden px-4 pt-6 pb-10 space-y-3">
-        <Link href="/portfolio" className="inline-flex items-center gap-1.5 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors">
-          <ArrowLeft size={14} /> Back to Portfolio
-        </Link>
-
-        {/* Hero */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.4 }}
-          className="bg-card border border-border p-5 rounded-2xl" style={{ borderTop: `3px solid ${project.primaryColor}` }}>
-          <div className="flex flex-wrap gap-1.5 mb-3">
-            {project.tags.map((tag) => (
-              <span key={tag} className="text-[10px] font-bold tracking-widest uppercase py-0.5 px-2 rounded-full border border-border text-muted-foreground">{tag}</span>
-            ))}
-          </div>
-          <h1 className="text-3xl font-serif text-foreground mb-2" style={{ fontWeight: 400 }}>{project.title}</h1>
-          <p className="text-sm text-muted-foreground font-light leading-relaxed mb-4">{project.description}</p>
-          <div className="grid grid-cols-2 gap-x-4 gap-y-3 border-t border-border pt-4 mb-4">
-            {[{ label: "Role", value: project.role }, { label: "Category", value: project.category }, { label: "Client", value: project.client }, { label: "Year", value: project.year }].map(({ label, value }) => (
-              <div key={label}>
-                <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-0.5">{label}</p>
-                <p className="text-xs font-medium text-foreground leading-tight">{value}</p>
-              </div>
-            ))}
-          </div>
-          <div className="flex gap-2 flex-wrap">
-            {project.prototypeUrl && (
-              <a href={project.prototypeUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 bg-foreground text-background text-xs font-semibold px-4 py-2.5 rounded-full hover:opacity-80 transition-opacity">
-                <ExternalLink size={12} /> View Prototype
-              </a>
-            )}
-            {project.behanceUrl && (
-              <a href={project.behanceUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 border border-border text-foreground text-xs font-semibold px-4 py-2.5 rounded-full hover:border-primary hover:text-primary transition-colors">
-                <SiBehance size={13} /> Behance
-              </a>
-            )}
-          </div>
-        </motion.div>
-
-        {/* Mockup */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.08, duration: 0.4 }}
-          className="w-full aspect-video relative overflow-hidden border border-border rounded-2xl" style={{ backgroundColor: project.secondaryColor }}>
-          {project.mockImage ? (
-            <Image src={project.mockImage} alt={project.title} fill className="object-contain p-4" priority />
-          ) : (
-            <div className="flex items-center justify-center h-full"><LayoutTemplate size={48} className="text-white/20" /></div>
-          )}
-          <div className="absolute bottom-0 left-0 right-0 h-1" style={{ backgroundColor: project.primaryColor }} />
-        </motion.div>
-
-        {/* Overview & Problem */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1, duration: 0.4 }} className="bg-card border border-border p-5 rounded-2xl space-y-6">
-          <div>
-            <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-3">Overview</p>
-            <p className="text-sm text-foreground/80 font-light leading-relaxed">{project.overview}</p>
-          </div>
-          <div>
-            <div className="flex items-center gap-2 mb-3"><Target size={13} style={{ color: project.primaryColor }} /><p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">The Problem</p></div>
-            <div className="border-l-2 pl-4" style={{ borderColor: project.primaryColor }}>
-              <p className="text-sm text-foreground font-medium leading-relaxed">{project.problem}</p>
+      {/* Explore More Footer */}
+      {moreProjects.length > 0 && (
+        <div className="max-w-7xl mx-auto px-6 mt-20 pt-16 border-t border-border">
+          <div className="flex flex-col md:flex-row md:items-center justify-between gap-6 mb-10">
+            <div>
+              <p className="text-xs font-bold tracking-widest text-muted-foreground uppercase mb-1">Explore More</p>
+              <h2 className="text-3xl font-serif text-foreground">More Works</h2>
             </div>
-          </div>
-        </motion.div>
-
-        {/* Goals */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.14, duration: 0.4 }} className="bg-card border border-border p-5 rounded-2xl">
-          <div className="flex items-center gap-2.5 mb-4">
-            <span
-              className="inline-flex items-center justify-center w-6 h-6 rounded-lg"
-              style={{ backgroundColor: project.primaryColor + "1A" }}
+            <Link
+              href="/portfolio"
+              className="inline-flex items-center gap-2 text-sm font-semibold border border-border text-foreground px-6 py-3 rounded-full hover:border-primary hover:text-primary transition-colors"
             >
-              <CheckCircle2 size={13} style={{ color: project.primaryColor }} />
-            </span>
-            <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Goals</p>
+              View All Projects <ArrowRight size={16} />
+            </Link>
           </div>
-          <ul className="space-y-2">
-            {project.goals.map((goal, i) => (
-              <li key={i} className="flex items-start gap-3 px-2 py-2 rounded-lg"
-                style={{ borderLeft: `2px solid ${project.primaryColor}33` }}>
-                <span
-                  className="flex-shrink-0 w-5 h-5 rounded-md text-[9px] font-black flex items-center justify-center mt-0.5"
-                  style={{ backgroundColor: project.primaryColor + "1A", color: project.primaryColor }}
-                >
-                  {i + 1}
-                </span>
-                <span className="text-xs text-foreground/80 leading-snug font-normal">{goal}</span>
-              </li>
-            ))}
-          </ul>
-        </motion.div>
 
-        {/* Features */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.16, duration: 0.4 }} className="bg-card border border-border p-5 rounded-2xl">
-          <div className="flex items-center gap-2.5 mb-4">
-            <span
-              className="inline-flex items-center justify-center w-6 h-6 rounded-lg"
-              style={{ backgroundColor: project.primaryColor + "1A" }}
-            >
-              <Zap size={13} style={{ color: project.primaryColor }} />
-            </span>
-            <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase">Key Features</p>
-          </div>
-          <div className="space-y-2">
-            {project.features.map((feature, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 px-3 py-2.5 rounded-lg"
-                style={{ border: `2px solid ${project.primaryColor}` }}
-              >
-                <span
-                  className="flex-shrink-0 w-1.5 h-1.5 rounded-full mt-1.5"
-                  style={{ backgroundColor: project.primaryColor }}
-                />
-                <span className="text-xs text-foreground/80 leading-snug font-normal">{feature}</span>
-              </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16">
+            {moreProjects.map((p, i) => (
+              <ProjectCard key={p.id} project={p} index={i} />
             ))}
           </div>
-        </motion.div>
-
-        {/* Outcome */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.18, duration: 0.4 }} className="p-5 border border-border rounded-2xl" style={{ backgroundColor: project.primaryColor }}>
-          <p className="text-[10px] font-bold tracking-widest uppercase mb-3" style={{ color: "rgba(255,255,255,0.6)" }}>Outcome</p>
-          <p className="text-sm font-medium leading-relaxed text-white mb-4">{project.outcome}</p>
-          <div className="flex flex-wrap gap-1.5 pt-3 border-t border-white/20">
-            {project.process.map((step, i) => (
-              <span key={i} className="text-[10px] font-semibold px-2.5 py-1 rounded-full border border-white/30 text-white/80">{step.title}</span>
-            ))}
-          </div>
-        </motion.div>
-
-        {/* What I Learned */}
-        <motion.div initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2, duration: 0.4 }} className="bg-card border border-border p-5 rounded-2xl">
-          <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-4">What I Learned</p>
-          <div className="space-y-4">
-            {(project.learnings || [
-              "Always test with real users early in the design process to validate core assumptions.",
-              "Maintaining a consistent design system significantly speeds up development handoff.",
-              "Balancing aesthetic appeal with practical usability is key for complex interfaces."
-            ]).slice(0, 3).map((learning, i) => (
-              <div key={i} className="flex gap-3 items-start">
-                <span
-                  className="text-lg font-serif opacity-50 mt-[-2px]"
-                  style={{ color: project.primaryColor }}
-                >
-                  0{i + 1}
-                </span>
-                <p className="text-xs text-foreground/80 leading-snug font-normal flex-1">{learning}</p>
-              </div>
-            ))}
-          </div>
-        </motion.div>
-      </div>
-
-      {/* ══════════════════════════════════════════
-          MORE WORKS — shown on all breakpoints
-      ══════════════════════════════════════════ */}
-      <div className="border-t border-border px-5 lg:px-8 py-12 max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
-          <div>
-            <p className="text-[10px] font-bold tracking-widest text-muted-foreground uppercase mb-1">Explore More</p>
-            <h2 className="text-2xl md:text-3xl font-serif text-foreground" style={{ fontWeight: 400 }}>More Works</h2>
-          </div>
-          <Link
-            href="/portfolio"
-            className="inline-flex items-center gap-1.5 text-xs font-semibold border border-border text-foreground px-4 py-2 rounded-full hover:border-primary hover:text-primary transition-colors"
-          >
-            View All <ArrowRight size={12} />
-          </Link>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-x-10 gap-y-16 mt-8">
-          {moreProjects.map((p, i) => (
-            <ProjectCard key={p.id} project={p} index={i} />
-          ))}
-        </div>
-      </div>
-
+      )}
     </div>
   );
 }

@@ -105,9 +105,9 @@ export default function About() {
                 <p>I've spent countless hours in Figma, transforming complex problems into intuitive, beautiful interfaces. For me, design is about bridging the gap between human needs and digital solutions.</p>
               </div>
             </div>
-            <div className="flex-shrink-0 w-full md:w-64">
+            {/* <div className="flex-shrink-0 w-full md:w-64">
               <img src="/Hero-1.png" alt="Curiosity-driven" className="w-full h-auto object-cover rounded-2xl" />
-            </div>
+            </div> */}
           </motion.div>
 
           <motion.div
@@ -124,9 +124,9 @@ export default function About() {
                 <p>I focus on creating clean, functional, and accessible designs that solve real problems. Aesthetics matter, but they must serve usability. A beautiful interface that confuses the user is a failed design.</p>
               </div>
             </div>
-            <div className="flex-shrink-0 w-full md:w-64">
+            {/* <div className="flex-shrink-0 w-full md:w-64">
               <img src="/Hero-2.png" alt="User-centered" className="w-full h-auto object-cover organic-mask" />
-            </div>
+            </div> */}
           </motion.div>
         </div>
 
