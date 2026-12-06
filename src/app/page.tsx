@@ -1,6 +1,0 @@
-'use client';
-import PageComponent from '@/pages/Home';
-
-export default function Page() {
-  return <PageComponent />;
-}
