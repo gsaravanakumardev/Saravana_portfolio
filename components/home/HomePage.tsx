@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
 import { ArrowUpRight } from "lucide-react";
 import { getProjectHref } from "@/data/case-studies";
 import ScrollReveal from "@/components/common/ScrollReveal";
@@ -12,8 +11,6 @@ type HomePageProps = {
 };
 
 export default function HomePage({ onViewWork }: HomePageProps) {
-  const router = useRouter();
-
   const projects = [
     { slug: "civic-voice", num: "01", name: "Civic Voice", cat: "CIVIC TECH", label: "Mobile app", bg: "#e8e5fc", image: "/images/projects/civic-voice/d230b.png", tagline: "Making neighbourhood issues impossible to ignore.", tool: "Figma" },
     { slug: "curl-diary", num: "02", name: "Curl Diary", cat: "PERSONAL CARE", label: "Mobile app", bg: "#f3e9d9", image: "/images/projects/curl-diary/7aea8.png", tagline: "A little daily care. A better relationship with your curls.", tool: "Figma" },
@@ -149,18 +146,11 @@ export default function HomePage({ onViewWork }: HomePageProps) {
             const href = getProjectHref(p.slug);
             return (
             <ScrollReveal key={p.slug} delay={index * 80} duration={500} direction="up" className="pt-6">
-              <div
-                role="button"
-                tabIndex={0}
+              <Link
+                href={href}
                 data-cur="Open case"
-                onClick={() => router.push(href)}
-                onKeyDown={(e) => {
-                  if (e.key === "Enter" || e.key === " ") {
-                    e.preventDefault();
-                    router.push(href);
-                  }
-                }}
-                className="group relative bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left focus:outline-none"
+                aria-label={`View ${p.name} case study`}
+                className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus:outline-none"
               >
                 {/* Individual Figma frame label */}
                 <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">
@@ -228,7 +218,7 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                     </span>
                   </div>
                 </div>
-              </div>
+              </Link>
             </ScrollReveal>
             );
           })}

@@ -66,6 +66,9 @@ export default function AboutPage() {
               <h1 className="text-[clamp(36px,5.5vw,68px)] font-extrabold leading-[1.05] tracking-[-0.03em] text-[#121214] dark:text-[#f5f4f2]">
                 Saravana Kumar
               </h1>
+              <p className="text-[17px] sm:text-[20px] leading-[1.5] text-[#4b4b50] dark:text-[#c9c8c5]">
+                UI/UX and product designer based in Tirunelveli, Tamil Nadu, India.
+              </p>
               <p className="text-[17px] sm:text-[20px] leading-[1.5] text-[#4b4b50] dark:text-[#c9c8c5] italic">
                 &ldquo;Design is not just what it looks like and feels like. Design is how it works.&rdquo;
               </p>

@@ -1,8 +1,9 @@
 "use client";
 
 import Image from "next/image";
-import { useRouter } from "next/navigation";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import type { MouseEvent } from "react";
 import { Project } from "@/types";
 import { getProjectHref } from "@/data/case-studies";
 import ScrollReveal from "@/components/common/ScrollReveal";
@@ -22,30 +23,22 @@ export default function WorksCard({
   prioritizeImage = index < 2,
   showProjectNumber = true,
 }: WorksCardProps) {
-  const router = useRouter();
-  const handleSelect = () => {
+  const handleSelect = (event: MouseEvent<HTMLAnchorElement>) => {
     if (onSelectProject) {
+      event.preventDefault();
       onSelectProject(project.slug);
-    } else {
-      router.push(getProjectHref(project.slug));
     }
   };
   return (
     <ScrollReveal delay={index * 80} duration={500} direction="up" className="pt-6">
       {/* Each individual work card is its own standalone Figma Frame artboard */}
-      <div
-        role="button"
-        tabIndex={0}
+      <Link
+        href={getProjectHref(project.slug)}
         data-cur="Open case"
         data-project-card
         onClick={handleSelect}
-        onKeyDown={(e) => {
-          if (e.key === "Enter" || e.key === " ") {
-            e.preventDefault();
-            handleSelect();
-          }
-        }}
-        className="group relative bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left focus:outline-none"
+        aria-label={`View ${project.name} case study`}
+        className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus:outline-none"
       >
         {/* Figma frame label above each work card */}
         <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">
@@ -118,7 +111,7 @@ export default function WorksCard({
             </span>
           </div>
         </div>
-      </div>
+      </Link>
     </ScrollReveal>
   );
 }
