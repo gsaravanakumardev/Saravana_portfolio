@@ -80,6 +80,15 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.sidebar-scrollable {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.sidebar-scrollable::-webkit-scrollbar {
+  display: none;
+}
+
 button,
 input,
 textarea,

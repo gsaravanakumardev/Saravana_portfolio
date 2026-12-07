@@ -17,7 +17,7 @@ export const martCaseStudy: CaseStudyData = {
     tools: "Figma · Prototyping · FigJam",
     year: "2026",
     cardBg: "#ffe4d9",
-    heroImage: "/images/projects/mart/9ba3e.png",
+    heroImage: "/images/projects/Project-hero/Mart-Order Issue.png",
     heroImageAlt: "Mart responsive order recovery mobile and web screens",
   },
   story: {

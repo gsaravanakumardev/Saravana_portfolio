@@ -15,7 +15,7 @@ export const curlDiaryCaseStudy: CaseStudyData = {
     tools: "Figma",
     year: "2026",
     cardBg: "#f3e9d9",
-    heroImage: "/images/projects/curl-diary/7aea8.png",
+    heroImage: "/images/projects/Project-hero/CurlDairy.png",
     heroImageAlt: "Curl Diary artwork",
   },
   story: {

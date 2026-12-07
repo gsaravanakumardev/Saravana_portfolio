@@ -15,7 +15,7 @@ export const civicVoiceCaseStudy: CaseStudyData = {
     tools: "Figma",
     year: "2026",
     cardBg: "#efeeff",
-    heroImage: "/images/projects/civic-voice/d230b.png",
+    heroImage: "/images/projects/Project-hero/Civic-Voice.png",
     heroImageAlt: "Civic Voice artwork",
   },
   story: {

@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import CaseStudyPage from "@/components/case-study/CaseStudyPage";
 import JsonLd from "@/components/seo/JsonLd";
 import { allCaseStudies, getCaseStudyBySlug, getProjectUrlSlug } from "@/data/case-studies";
+import { getDesignScreenFlows } from "@/data/design-screen-flows";
 import { SITE_NAME, SITE_URL } from "@/data/site";
 
 type PageProps = {
@@ -65,6 +66,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
 
   const canonicalPath = `/work/${getProjectUrlSlug(study.meta.slug)}`;
   const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+  const designScreenFlows = getDesignScreenFlows(study.meta.slug);
   const structuredData = {
     "@context": "https://schema.org",
     "@graph": [
@@ -107,7 +109,7 @@ export default async function WorkDetailPage({ params }: PageProps) {
   return (
     <>
       <JsonLd data={structuredData} />
-      <CaseStudyPage data={study} />
+      <CaseStudyPage data={study} screenFlows={designScreenFlows} />
     </>
   );
 }

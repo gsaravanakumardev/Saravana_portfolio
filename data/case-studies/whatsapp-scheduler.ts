@@ -15,7 +15,7 @@ export const whatsappSchedulerCaseStudy: CaseStudyData = {
     tools: "Figma",
     year: "2026",
     cardBg: "#dff1df",
-    heroImage: "/images/projects/whatsapp-scheduler/79b73.png",
+    heroImage: "/images/projects/Project-hero/WhatsApp-MessageSchedule.png",
     heroImageAlt: "WhatsApp Scheduler artwork",
   },
   story: {

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { pages, workItems, topLinks } from "@/data/navigation";
 import { getProjectHref, getProjectUrlSlug } from "@/data/case-studies";
+import { projects } from "@/data/projects";
 
 type SidebarProps = {
   collapsed: boolean;
@@ -46,6 +47,32 @@ const rowIdle = "text-[var(--soft)] hover:bg-[var(--bg3)] hover:text-[var(--ink)
 const rowActive = "bg-[#0D99FF]/15 text-[var(--ink)] font-medium";
 const sectionTitle = `${font} px-3 pb-2 pt-2 font-semibold text-[var(--ink)]`;
 
+const colorAssets = [
+  { name: "Brand", value: "#F24E1E" },
+  { name: "Selection", value: "#0D99FF" },
+  { name: "Canvas", value: "#FAF9F6" },
+  { name: "Surface", value: "#FFFFFF" },
+  { name: "Ink", value: "#121214" },
+  { name: "Muted", value: "#85858B" },
+];
+
+const imageAssets = [
+  {
+    name: "Saravana Kumar",
+    image: "/images/profile/Saravana Kumar.jpg",
+    href: "/about",
+    background: "#f3f3f5",
+    fit: "cover",
+  },
+  ...projects.map((project) => ({
+    name: project.name,
+    image: project.image,
+    href: getProjectHref(project.slug),
+    background: project.bg,
+    fit: "contain",
+  })),
+];
+
 export default function Sidebar({
   collapsed,
   onToggle,
@@ -75,7 +102,7 @@ export default function Sidebar({
 
   return (
     <aside
-      className={`fixed bottom-0 left-0 top-12 z-40 hidden transition-[width] duration-200 md:block ${
+      className={`sidebar-scrollable fixed bottom-0 left-0 top-12 z-40 hidden transition-[width] duration-200 md:block ${
         collapsed
           ? "w-0 overflow-visible border-0 bg-transparent"
           : "w-[240px] overflow-y-auto border-r border-[var(--line)] bg-[var(--bg2)] text-[var(--ink)]"
@@ -92,10 +119,15 @@ export default function Sidebar({
                   key={tab}
                   type="button"
                   onClick={() => setActiveTab(tab)}
+                  aria-pressed={activeTab === tab}
                   className={`${font} h-8  px-2.5 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF]/60 ${
                     activeTab === tab
                       ? "bg-[var(--bg3)] font-semibold text-[var(--ink)]"
-                      : "font-medium text-[var(--mute)] hover:text-[var(--ink)]"
+                      : "font-medium text-[var(--mute)]"
+                  } ${
+                    tab === "Assets"
+                      ? "hover:bg-[#9747FF]/10 hover:text-[#9747FF]"
+                      : "hover:text-[var(--ink)]"
                   }`}
                 >
                   {tab}
@@ -237,8 +269,124 @@ export default function Sidebar({
               </section>
             </div>
           ) : (
-            <div className="px-2 py-3">
-              <h2 className={sectionTitle}>Assets</h2>
+            <div className="flex flex-col gap-5 px-2 pb-5">
+              <div>
+                <h2 className={sectionTitle}>Assets</h2>
+                <p className="px-3 text-[11px] text-[var(--mute)]">
+                  Portfolio library
+                </p>
+              </div>
+
+              <section aria-labelledby="sidebar-image-assets">
+                <div className="mb-2 flex items-center justify-between px-3">
+                  <h3
+                    id="sidebar-image-assets"
+                    className="text-[12px] font-semibold text-[var(--ink)]"
+                  >
+                    Images
+                  </h3>
+                  <span className="text-[10px] text-[var(--mute)]">
+                    {imageAssets.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 px-3">
+                  {imageAssets.map((asset) => {
+                    const isActive =
+                      asset.href === "/about"
+                        ? activePage === "About"
+                        : getProjectUrlSlug(activePage) ===
+                          getProjectUrlSlug(asset.name);
+
+                    return (
+                      <Link
+                        key={asset.href}
+                        href={asset.href}
+                        aria-label={`Open ${asset.name} asset`}
+                        aria-current={isActive ? "page" : undefined}
+                        className={`group min-w-0 rounded-[6px] p-1 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF]/60 ${
+                          isActive ? "bg-[#0D99FF]/15" : ""
+                        } hover:bg-[#9747FF]/10 hover:ring-1 hover:ring-inset hover:ring-[#9747FF]/50`}
+                      >
+                        <span
+                          className="relative block aspect-[4/3] overflow-hidden rounded-[4px] border border-[var(--line)]"
+                          style={{ backgroundColor: asset.background }}
+                        >
+                          <Image
+                            src={asset.image}
+                            alt=""
+                            fill
+                            sizes="100px"
+                            className={`transition-transform duration-200 group-hover:scale-105 ${
+                              asset.fit === "cover"
+                                ? "object-cover"
+                                : "object-contain p-1.5"
+                            }`}
+                          />
+                        </span>
+                        <span className="mt-1 block truncate px-0.5 text-[10px] leading-4 text-[var(--soft)]">
+                          {asset.name}
+                        </span>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </section>
+
+              <section aria-labelledby="sidebar-color-assets">
+                <div className="mb-2 flex items-center justify-between px-3">
+                  <h3
+                    id="sidebar-color-assets"
+                    className="text-[12px] font-semibold text-[var(--ink)]"
+                  >
+                    Color styles
+                  </h3>
+                  <span className="text-[10px] text-[var(--mute)]">
+                    {colorAssets.length}
+                  </span>
+                </div>
+                <div className="grid grid-cols-2 gap-2 px-3">
+                  {colorAssets.map((color) => (
+                    <div
+                      key={color.name}
+                      className="flex min-w-0 items-center gap-2 rounded-[5px] border border-[var(--line)] bg-[var(--bg2)] p-1.5 transition-colors hover:border-[#9747FF]/60 hover:bg-[#9747FF]/10"
+                    >
+                      <span
+                        aria-hidden="true"
+                        className="h-6 w-6 shrink-0 rounded-[4px] border border-black/10"
+                        style={{ backgroundColor: color.value }}
+                      />
+                      <span className="min-w-0">
+                        <span className="block truncate text-[10px] font-medium text-[var(--ink)]">
+                          {color.name}
+                        </span>
+                        <span className="block text-[9px] text-[var(--mute)]">
+                          {color.value}
+                        </span>
+                      </span>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              <section aria-labelledby="sidebar-type-assets">
+                <h3
+                  id="sidebar-type-assets"
+                  className="mb-2 px-3 text-[12px] font-semibold text-[var(--ink)]"
+                >
+                  Typography
+                </h3>
+                <div className="mx-3 rounded-[6px] border border-[var(--line)] bg-[var(--bg2)] p-3 transition-colors hover:border-[#9747FF]/60 hover:bg-[#9747FF]/10">
+                  <p className="text-[22px] font-bold leading-none text-[var(--ink)]">
+                    Aa
+                  </p>
+                  <p className="mt-2 text-[11px] font-semibold text-[var(--ink)]">
+                    K2D
+                  </p>
+                  <p className="text-[10px] text-[var(--mute)]">
+                    Interface · 400–800
+                  </p>
+                </div>
+              </section>
             </div>
           )}
         </>

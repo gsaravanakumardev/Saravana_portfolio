@@ -11,7 +11,7 @@ export const projects: Project[] = [
     tagline: "Making neighbourhood issues impossible to ignore.",
     tool: "Figma",
     bg: "#e8e5fc",
-    image: "/images/projects/civic-voice/d230b.png",
+    image: "/images/projects/Project-hero/Civic-Voice.png",
   },
   {
     slug: "curl-diary",
@@ -23,7 +23,7 @@ export const projects: Project[] = [
     tagline: "A little daily care. A better relationship with your curls.",
     tool: "Figma",
     bg: "#f3e9d9",
-    image: "/images/projects/curl-diary/7aea8.png",
+    image: "/images/projects/Project-hero/CurlDairy.png",
   },
   {
     slug: "mart",
@@ -35,7 +35,7 @@ export const projects: Project[] = [
     tagline: "Turning uncertain orders into confident decisions.",
     tool: "Figma",
     bg: "#ffe4d9",
-    image: "/images/projects/mart/9ba3e.png",
+    image: "/images/projects/Project-hero/Mart-Order Issue.png",
   },
   {
     slug: "medislot",
@@ -47,7 +47,7 @@ export const projects: Project[] = [
     tagline: "Less searching. More confidence in finding care.",
     tool: "Figma",
     bg: "#def0f4",
-    image: "/images/projects/medislot/cf873.png",
+    image: "/images/projects/Project-hero/Medislot.png",
   },
   {
     slug: "whatsapp-scheduler",
@@ -59,6 +59,6 @@ export const projects: Project[] = [
     tagline: "Thoughtful messages, delivered at the right moment.",
     tool: "Figma",
     bg: "#dff1df",
-    image: "/images/projects/whatsapp-scheduler/79b73.png",
+    image: "/images/projects/Project-hero/WhatsApp-MessageSchedule.png",
   },
 ];

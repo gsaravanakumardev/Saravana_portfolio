@@ -10,15 +10,18 @@ import CaseStudyStory from "./CaseStudyStory";
 import CaseStudyDesignSystem from "./CaseStudyDesignSystem";
 import CaseStudyPrototype from "./CaseStudyPrototype";
 import CaseStudyNavigation from "./CaseStudyNavigation";
+import type { DesignScreenFlow } from "@/data/design-screen-flows";
 
 type CaseStudyPageProps = {
   data: CaseStudyData;
+  screenFlows: DesignScreenFlow[];
   onBackToWorks?: () => void;
   onSelectProject?: (slug: string) => void;
 };
 
 export default function CaseStudyPage({
   data,
+  screenFlows,
   onBackToWorks,
   onSelectProject,
 }: CaseStudyPageProps) {
@@ -58,9 +61,12 @@ export default function CaseStudyPage({
         <CaseStudyStory story={data.story} />
         <CaseStudyDesignSystem designSystem={data.designSystem} />
         <CaseStudyPrototype
+          projectTitle={data.meta.title}
           title={data.results.title}
           description={data.results.impactDesc}
           prototypes={data.prototypes}
+          screenFlows={screenFlows}
+          cardBg={data.meta.cardBg}
         />
 
         {/* Navigation & Continue Exploring */}

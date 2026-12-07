@@ -15,7 +15,7 @@ export const medislotCaseStudy: CaseStudyData = {
     tools: "Figma",
     year: "2026",
     cardBg: "#def0f4",
-    heroImage: "/images/projects/medislot/cf873.png",
+    heroImage: "/images/projects/Project-hero/Medislot.png",
     heroImageAlt: "Medislot artwork",
   },
   story: {
