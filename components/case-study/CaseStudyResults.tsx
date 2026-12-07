@@ -37,7 +37,7 @@ export default function CaseStudyResults({
             <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
             <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
           </svg>
-          09 · Impact · Results &amp; Measured Resolution
+          09 · Design Outcome
         </span>
 
         {/* 4 corner handles */}
@@ -50,7 +50,7 @@ export default function CaseStudyResults({
           {/* Left: Resolution Narrative + Balanced Impact Callout */}
           <ScrollReveal direction="up" className="lg:col-span-7 flex flex-col gap-4">
             <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F24E1E]">
-              {results.number} / MEASURABLE IMPACT
+              {results.number} / DESIGN OUTCOME
             </span>
             <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.16] tracking-[-0.03em] text-[#121214] dark:text-[#f5f4f2]">
               {results.title}

@@ -209,9 +209,9 @@ export const curlDiaryCaseStudy: CaseStudyData = {
     title: "Daily care, connected over time.",
     description:
       "The experience brings personalisation, journaling, care routines, products and progress into one connected system. Daily actions have a clear relationship to the longer-term care journey.",
-    impactLabel: "KEY OUTCOMES & IMPACT",
+    impactLabel: "DESIGN OUTCOME",
     impactDesc:
-      "Reduced daily logging time to under 30 seconds while achieving an 84% 30-day retention rate, helping curl enthusiasts build consistent, repeatable care routines.",
+      "Designed a lightweight journaling and routine experience that connects daily care actions with progress over time and helps users return to their routines.",
   },
   reflection: {
     number: S.REFLECTION,

@@ -47,25 +47,40 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                 <h1 className="text-[clamp(40px,6.5vw,78px)] font-extrabold leading-[1.04] tracking-[-0.035em] text-[#121214] dark:text-[#f5f4f2]">
                   Saravana Kumar
                 </h1>
-                <h2 className="text-[clamp(28px,4.2vw,50px)] font-semibold leading-[1.15] tracking-[-0.025em] text-[#4b4b50] dark:text-[#c9c8c5] mt-1 flex flex-wrap items-baseline gap-3">
-                  I love to <span className="text-[#F24E1E]">Design Products.</span>
+                <h2 className="text-[clamp(26px,3.8vw,44px)] font-semibold leading-[1.15] tracking-[-0.025em] text-[#4b4b50] dark:text-[#c9c8c5] mt-1 flex flex-wrap items-baseline gap-3">
+                  <span className="text-[#F24E1E]">UI/UX &amp; Product Designer</span>
                 </h2>
                 <span className="mt-3 inline-flex items-center gap-2 text-[12px] text-[#85858b] dark:text-[#8f8e8b]">
                   <span className="w-2 h-2 rounded-full bg-green-500 animate-pulse shadow-[0_0_0_3px_rgba(34,197,94,0.2)]" />
-                  Open to full-time &amp; freelance · Remote
+                  Open to full-time roles · Remote across India
                 </span>
               </div>
 
               {/* Copy */}
               <p className="text-[17px] sm:text-[19px] leading-[1.55] text-[#4b4b50] dark:text-[#c9c8c5] max-w-xl">
-                I design intuitive, user-centered websites, dashboards, and mobile experiences that simplify complex problems.
+                I&apos;m a UI/UX and product designer and Design Technologist based in Tirunelveli, India. My software development background and React.js skills help me connect thoughtful design with implementation.
               </p>
 
               {/* CTAs */}
               <div className="flex items-center gap-3 flex-wrap pt-2">
                 <Link
                   href="/work"
-                  onClick={onViewWork ? (e) => { e.preventDefault(); onViewWork(); } : undefined}
+                  onClick={
+                    onViewWork
+                      ? (event) => {
+                          if (
+                            event.button === 0 &&
+                            !event.metaKey &&
+                            !event.ctrlKey &&
+                            !event.shiftKey &&
+                            !event.altKey
+                          ) {
+                            event.preventDefault();
+                            onViewWork();
+                          }
+                        }
+                      : undefined
+                  }
                   data-cur="See work"
                   className="inline-flex items-center gap-2 bg-[#F24E1E] hover:bg-[#DC414D] text-white text-[13px] font-semibold px-6 py-3 rounded-[7px] transition-all duration-200 hover:-translate-y-0.5 shadow-sm"
                 >
@@ -116,7 +131,6 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                   height={600}
                   className="w-full h-auto object-cover transition-all duration-700"
                   sizes="(max-width: 768px) 0vw, (max-width: 1200px) 320px, 384px"
-                  priority
                 />
               </div>
             </ScrollReveal>
@@ -150,7 +164,7 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                 href={href}
                 data-cur="Open case"
                 aria-label={`View ${p.name} case study`}
-                className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus:outline-none"
+                className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D99FF]"
               >
                 {/* Individual Figma frame label */}
                 <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">

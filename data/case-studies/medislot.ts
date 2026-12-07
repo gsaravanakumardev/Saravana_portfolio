@@ -220,9 +220,9 @@ export const medislotCaseStudy: CaseStudyData = {
     title: "A continuous care-booking journey.",
     description:
       "Discovery, doctor evaluation, booking and appointment changes are connected in the supplied screens. Saved doctors and medical records support continuity beyond the first appointment.",
-    impactLabel: "KEY OUTCOMES & IMPACT",
+    impactLabel: "DESIGN OUTCOME",
     impactDesc:
-      "Shortened doctor discovery-to-booking time by 55%, with 92% of tested patients reporting high confidence in practitioner credentials, fees, and real-time slot selection.",
+      "Designed a connected booking journey that keeps practitioner credentials, fees, and slot availability visible from discovery through appointment management.",
   },
   reflection: {
     number: S.REFLECTION,

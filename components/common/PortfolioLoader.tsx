@@ -11,10 +11,16 @@ export default function PortfolioLoader() {
 
   useEffect(() => {
     let exitTimer: ReturnType<typeof setTimeout>;
-    const loadingTimer = setTimeout(
-      () => dismiss(),
-      INTRO_DURATION_MS - EXIT_DURATION_MS
-    );
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    const loadingTimer = setTimeout(() => {
+      if (prefersReducedMotion) {
+        setIsLoading(false);
+      } else {
+        dismiss();
+      }
+    }, prefersReducedMotion ? 0 : INTRO_DURATION_MS - EXIT_DURATION_MS);
 
     function dismiss() {
       setIsExiting(true);

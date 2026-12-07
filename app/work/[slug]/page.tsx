@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import CaseStudyPage from "@/components/case-study/CaseStudyPage";
+import JsonLd from "@/components/seo/JsonLd";
 import { allCaseStudies, getCaseStudyBySlug, getProjectUrlSlug } from "@/data/case-studies";
-import { SITE_NAME } from "@/data/site";
+import { SITE_NAME, SITE_URL } from "@/data/site";
 
 type PageProps = {
   params: Promise<{ slug: string }>;
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
   const canonicalPath = `/work/${getProjectUrlSlug(study.meta.slug)}`;
   const title = `${study.meta.title} case study`;
-  const description = `${study.meta.tagline} A product design case study by ${SITE_NAME}, UI/UX and product designer in Tirunelveli, India.`;
+  const description = `${study.meta.tagline} Explore the ${study.meta.title} UI/UX and product design case study by ${SITE_NAME}.`;
+  const image = new URL(study.meta.heroImage, SITE_URL).toString();
 
   return {
     title,
@@ -38,10 +40,17 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       title: `${study.meta.title} | Product Design Case Study`,
       description,
       url: canonicalPath,
+      images: [
+        {
+          url: image,
+          alt: study.meta.heroImageAlt ?? `${study.meta.title} project screens`,
+        },
+      ],
     },
     twitter: {
       title: `${study.meta.title} | Product Design Case Study`,
       description,
+      images: [image],
     },
   };
 }
@@ -54,5 +63,51 @@ export default async function WorkDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  return <CaseStudyPage data={study} />;
+  const canonicalPath = `/work/${getProjectUrlSlug(study.meta.slug)}`;
+  const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "CreativeWork",
+        "@id": `${canonicalUrl}#case-study`,
+        name: `${study.meta.title} case study`,
+        description: study.meta.tagline,
+        url: canonicalUrl,
+        image: new URL(study.meta.heroImage, SITE_URL).toString(),
+        creator: { "@id": `${SITE_URL}/#person` },
+        genre: "UI/UX and product design case study",
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          {
+            "@type": "ListItem",
+            position: 1,
+            name: "Home",
+            item: SITE_URL,
+          },
+          {
+            "@type": "ListItem",
+            position: 2,
+            name: "Work",
+            item: `${SITE_URL}/work`,
+          },
+          {
+            "@type": "ListItem",
+            position: 3,
+            name: study.meta.title,
+            item: canonicalUrl,
+          },
+        ],
+      },
+    ],
+  };
+
+  return (
+    <>
+      <JsonLd data={structuredData} />
+      <CaseStudyPage data={study} />
+    </>
+  );
 }

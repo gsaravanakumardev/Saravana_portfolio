@@ -18,7 +18,7 @@ const skillCategories = [
   },
   {
     title: "Frontend Development",
-    skills: ["React", "Tailwind CSS"],
+    skills: ["React.js"],
   },
 ];
 
@@ -67,7 +67,7 @@ export default function AboutPage() {
                 Saravana Kumar
               </h1>
               <p className="text-[17px] sm:text-[20px] leading-[1.5] text-[#4b4b50] dark:text-[#c9c8c5]">
-                UI/UX and product designer based in Tirunelveli, Tamil Nadu, India.
+                UI/UX and product designer and Design Technologist based in Tirunelveli, Tamil Nadu, India. My software development background and React.js skills help me connect user needs with practical implementation.
               </p>
               <p className="text-[17px] sm:text-[20px] leading-[1.5] text-[#4b4b50] dark:text-[#c9c8c5] italic">
                 &ldquo;Design is not just what it looks like and feels like. Design is how it works.&rdquo;

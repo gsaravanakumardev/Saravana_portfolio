@@ -1,0 +1,69 @@
+SARAVANA KUMAR PORTFOLIO - CONTENT UPDATES
+
+HOME PAGE
+
+SEO title:
+Saravana Kumar | UI/UX & Product Designer
+
+SEO description:
+Saravana Kumar is a UI/UX and product designer in Tirunelveli, India, open to remote roles with teams in Bengaluru, Hyderabad, and across India.
+
+Visible role:
+UI/UX & Product Designer
+
+Availability:
+Open to full-time roles · Remote across India
+
+Introduction:
+I'm a UI/UX and product designer and Design Technologist based in Tirunelveli, India. My software development background and React.js skills help me connect thoughtful design with implementation.
+
+ABOUT PAGE
+
+Introduction:
+UI/UX and product designer and Design Technologist based in Tirunelveli, Tamil Nadu, India. My software development background and React.js skills help me connect user needs with practical implementation.
+
+FRONTEND DEVELOPMENT SKILLS
+
+React.js
+
+The Frontend Development skills category intentionally lists React.js only.
+
+ABOUT PAGE SEO DESCRIPTION
+
+Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.
+
+WORK PAGE SEO TITLE
+
+UI/UX & Product Design Case Studies | Saravana Kumar
+
+WORK PAGE SEO DESCRIPTION
+
+Explore selected UI/UX and product design case studies by Saravana Kumar, a Design Technologist based in Tirunelveli, India.
+
+CONTACT PAGE SEO DESCRIPTION
+
+Contact Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, about design opportunities.
+
+CASE STUDY OUTCOMES
+
+Civic Voice:
+Designed a guided reporting flow that connects issue capture, evidence review, submission, and complaint tracking, making the resolution path easier to follow.
+
+Curl Diary:
+Designed a lightweight journaling and routine experience that connects daily care actions with progress over time and helps users return to their routines.
+
+Medislot:
+Designed a connected booking journey that keeps practitioner credentials, fees, and slot availability visible from discovery through appointment management.
+
+WhatsApp Scheduler:
+Designed a future-send flow that fits the familiar chat composition pattern, with clear scheduling, confirmation, and management states.
+
+Mart:
+Designed a post-order recovery flow that brings recipient verification, payment context, and delivery options together before shoppers choose an action.
+
+Mart design details:
+Places an Order Summary Card above each verification step so shoppers can review context before acting.
+The journey extends past confirmation through active transit, final handover, and a merchant-side overview of delivery outcomes.
+Live transit checkpoints keep delivery progress and next steps visible.
+
+Outcome claims without supporting evaluation evidence were replaced with descriptions of the design work. Add measured results back only when their source and methodology are available.

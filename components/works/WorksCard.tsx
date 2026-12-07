@@ -12,7 +12,6 @@ type WorksCardProps = {
   project: Project;
   index: number;
   onSelectProject?: (slug: string) => void;
-  prioritizeImage?: boolean;
   showProjectNumber?: boolean;
 };
 
@@ -20,11 +19,17 @@ export default function WorksCard({
   project,
   index,
   onSelectProject,
-  prioritizeImage = index < 2,
   showProjectNumber = true,
 }: WorksCardProps) {
   const handleSelect = (event: MouseEvent<HTMLAnchorElement>) => {
-    if (onSelectProject) {
+    if (
+      onSelectProject &&
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
       event.preventDefault();
       onSelectProject(project.slug);
     }
@@ -38,7 +43,7 @@ export default function WorksCard({
         data-project-card
         onClick={handleSelect}
         aria-label={`View ${project.name} case study`}
-        className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus:outline-none"
+        className="group relative block bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-5 sm:p-6 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)] hover:shadow-[0_8px_24px_-10px_rgba(0,0,0,0.15)] cursor-pointer text-left no-underline text-inherit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D99FF]"
       >
         {/* Figma frame label above each work card */}
         <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">
@@ -81,7 +86,6 @@ export default function WorksCard({
               height={500}
               className="h-full w-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.04] group-hover:-translate-y-2"
               sizes="(min-width: 1024px) 45vw, 92vw"
-              priority={prioritizeImage}
             />
           </div>
         </div>

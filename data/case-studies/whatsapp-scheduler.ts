@@ -214,9 +214,9 @@ export const whatsappSchedulerCaseStudy: CaseStudyData = {
     title: "Scheduling, without leaving the conversation.",
     description:
       "The concept covers composition, date and time selection, confirmation and schedule management across mobile and desktop. Editing and sent states complete the feature story.",
-    impactLabel: "KEY OUTCOMES & IMPACT",
+    impactLabel: "DESIGN OUTCOME",
     impactDesc:
-      "Maintained the familiar chat mental model with a subtle, non-intrusive future-send trigger, resulting in zero compose friction and 96% schedule setup task success.",
+      "Designed a future-send flow that fits the familiar chat composition pattern, with clear scheduling, confirmation, and management states.",
   },
   reflection: {
     number: S.REFLECTION,

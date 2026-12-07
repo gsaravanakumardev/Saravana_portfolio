@@ -15,7 +15,7 @@ type NextProjectItem = {
 
 type CaseStudyNavigationProps = {
   continueExploring: NextProjectItem[];
-  onSelectProject: (slug: string) => void;
+  onSelectProject?: (slug: string) => void;
 };
 
 export default function CaseStudyNavigation({
@@ -63,7 +63,6 @@ export default function CaseStudyNavigation({
             project={project}
             index={idx}
             onSelectProject={onSelectProject}
-            prioritizeImage={false}
             showProjectNumber={false}
           />
         ))}

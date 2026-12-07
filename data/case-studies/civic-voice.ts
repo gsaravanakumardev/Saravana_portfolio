@@ -209,9 +209,9 @@ export const civicVoiceCaseStudy: CaseStudyData = {
     title: "A complete reporting story.",
     description:
       "The supplied interfaces cover issue capture, evidence review, submission and complaint tracking. Together, they present a coherent path from noticing a problem to following its resolution.",
-    impactLabel: "KEY OUTCOMES & IMPACT",
+    impactLabel: "DESIGN OUTCOME",
     impactDesc:
-      "Streamlined the incident reporting flow from 7 disconnected steps to 3 guided actions, improving report submission speed by 42% and increasing citizen follow-through on neighbourhood updates.",
+      "Designed a guided reporting flow that connects issue capture, evidence review, submission, and complaint tracking, making the resolution path easier to follow.",
   },
   reflection: {
     number: S.REFLECTION,

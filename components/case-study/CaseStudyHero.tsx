@@ -1,19 +1,35 @@
 "use client";
 
+import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
+import type { MouseEvent } from "react";
 import { CaseStudyMeta } from "@/types";
 import ScrollReveal from "@/components/common/ScrollReveal";
 import CaseStudyShowcase from "./CaseStudyShowcase";
 
 type CaseStudyHeroProps = {
   meta: CaseStudyMeta;
-  onBackToWorks: () => void;
+  onBackToWorks?: () => void;
 };
 
 export default function CaseStudyHero({
   meta,
   onBackToWorks,
 }: CaseStudyHeroProps) {
+  const handleBackToWorks = (event: MouseEvent<HTMLAnchorElement>) => {
+    if (
+      onBackToWorks &&
+      event.button === 0 &&
+      !event.metaKey &&
+      !event.ctrlKey &&
+      !event.shiftKey &&
+      !event.altKey
+    ) {
+      event.preventDefault();
+      onBackToWorks();
+    }
+  };
+
   const inferredPlatform =
     meta.platform ||
     (meta.category.toUpperCase().includes("RESPONSIVE")
@@ -41,14 +57,14 @@ export default function CaseStudyHero({
 
       {/* Top Nav */}
       <nav className="flex justify-between items-center text-[12px] font-semibold pb-4 border-b border-black/10 dark:border-white/10 mb-6">
-        <button
-          type="button"
-          onClick={onBackToWorks}
+        <Link
+          href="/work"
+          onClick={handleBackToWorks}
           className="inline-flex items-center gap-1.5 text-[#121214] dark:text-[#f5f4f2] hover:text-[#F24E1E] transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-[#0D99FF] rounded-[4px] px-1 py-0.5"
         >
           <ArrowLeft className="w-4 h-4" />
           <span>All works</span>
-        </button>
+        </Link>
         <span className="text-[#85858b] dark:text-[#a1a1aa] text-[11px] font-semibold tracking-wider uppercase">
           CASE STUDY · {meta.year}
         </span>

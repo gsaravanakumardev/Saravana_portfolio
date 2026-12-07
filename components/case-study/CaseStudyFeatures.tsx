@@ -80,17 +80,7 @@ export default function CaseStudyFeatures({
     sectionTitle: string;
   } | null>(null);
 
-  const defaultMetrics: CaseStudyMetric[] = [
-    { value: `${features.length} Flows`, label: "End-to-end UX journeys", detail: "Structured step progression" },
-    {
-      value: `${features.reduce((sum, f) => sum + f.figures.length, 0)} Screens`,
-      label: "High-fidelity screens",
-      detail: "Designed & annotated",
-    },
-    { value: "100%", label: "Loop closure", detail: "Every action confirms next step" },
-  ];
-
-  const metrics = intro.metrics && intro.metrics.length > 0 ? intro.metrics : defaultMetrics;
+  const metrics = intro.metrics ?? [];
 
   return (
     <>
@@ -103,7 +93,7 @@ export default function CaseStudyFeatures({
               <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
               <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
             </svg>
-            07 · Solution · Final Interface &amp; Outcomes
+            07 · Solution · Final Interface &amp; Design Decisions
           </span>
 
           {/* 4 corner handles */}
@@ -290,7 +280,7 @@ export default function CaseStudyFeatures({
                             })
                           }
                           aria-label={`Inspect ${fig.label} screen`}
-                          className="relative w-full flex items-center justify-center transition-all duration-300 group-hover/fig:-translate-y-1.5 cursor-zoom-in focus:outline-none"
+                          className="relative w-full flex items-center justify-center transition-all duration-300 group-hover/fig:-translate-y-1.5 cursor-zoom-in focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D99FF]"
                         >
                           <div className="relative drop-shadow-[0_14px_26px_rgba(0,0,0,0.12)] group-hover/fig:drop-shadow-[0_20px_34px_rgba(0,0,0,0.18)]">
                             <Image

@@ -20,17 +20,27 @@ export default function ScrollReveal({
   distance = 24,
 }: ScrollRevealProps) {
   const [isVisible, setIsVisible] = useState(false);
+  const [isReady, setIsReady] = useState(false);
   const domRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    const currentRef = domRef.current;
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion || !("IntersectionObserver" in window) || !currentRef) {
+      setIsVisible(true);
+      setIsReady(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
             setIsVisible(true);
-            if (domRef.current) {
-              observer.unobserve(domRef.current);
-            }
+            observer.unobserve(currentRef);
           }
         });
       },
@@ -40,20 +50,16 @@ export default function ScrollReveal({
       }
     );
 
-    const currentRef = domRef.current;
-    if (currentRef) {
-      observer.observe(currentRef);
-    }
+    observer.observe(currentRef);
+    setIsReady(true);
 
     return () => {
-      if (currentRef) {
-        observer.unobserve(currentRef);
-      }
+      observer.unobserve(currentRef);
     };
   }, []);
 
   const getTransform = () => {
-    if (isVisible) return "none";
+    if (!isReady || isVisible) return "none";
     if (direction === "up") return `translateY(${distance}px)`;
     if (direction === "down") return `translateY(-${distance}px)`;
     return "none";
@@ -64,13 +70,13 @@ export default function ScrollReveal({
       ref={domRef}
       className={className}
       style={{
-        opacity: isVisible ? 1 : 0,
+        opacity: isReady && !isVisible ? 0 : 1,
         transform: getTransform(),
         transitionProperty: "opacity, transform",
         transitionDuration: `${duration}ms`,
         transitionTimingFunction: "cubic-bezier(0.16, 1, 0.3, 1)",
         transitionDelay: `${delay}ms`,
-        willChange: "opacity, transform",
+        willChange: isReady && !isVisible ? "opacity, transform" : "auto",
       }}
     >
       {children}

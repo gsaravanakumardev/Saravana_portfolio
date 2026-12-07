@@ -72,7 +72,7 @@ export const martCaseStudy: CaseStudyData = {
         title: "Context comes before action",
         description:
           "Shoppers hesitate to tap primary CTAs unless product name, price, payment mode, and delivery address are visible above the fold.",
-        impact: "Reduced decision hesitation by placing an Order Summary Card above every verification step.",
+        impact: "Places an Order Summary Card above each verification step so shoppers can review context before acting.",
       },
       {
         number: S.INSIGHT_2,
@@ -155,12 +155,6 @@ export const martCaseStudy: CaseStudyData = {
     title: "Clear decisions. Considered outcomes.",
     subtitle:
       "A real shopping journey includes the moments when plans change. Product context, payment clarity, and delivery controls stay visible across every step.",
-    metrics: [
-      { value: "-36%", label: "Unintended cancellations", detail: "Through upfront verification & context" },
-      { value: "4 States", label: "Distinct outcome views", detail: "Confirmed, Cancelled, Rescheduled, Delivered" },
-      { value: "1-Tap", label: "Slot rescheduling", detail: "Self-serve window update without support" },
-      { value: "100%", label: "Loop closure", detail: "Every action leads to clear confirmation" },
-    ],
   },
   features: [
     {
@@ -297,7 +291,7 @@ export const martCaseStudy: CaseStudyData = {
       title: "DELIVERY AND ITS IMPACT",
       heading: "Bring the journey to a close",
       description:
-        "The journey extends past confirmation through active transit, final handover, and a merchant-side impact overview showing reduced failed deliveries.",
+        "The journey extends past confirmation through active transit, final handover, and a merchant-side overview of delivery outcomes.",
       bg: "#faf9f6",
       figures: [
         {
@@ -310,7 +304,7 @@ export const martCaseStudy: CaseStudyData = {
           image: "/images/projects/mart/c8dbe.png",
           number: "02",
           label: "Delivery progress",
-          caption: "Live transit checkpoints reduce 'Where is my order?' anxiety.",
+          caption: "Live transit checkpoints keep delivery progress and next steps visible.",
           status: "active",
         },
         {
@@ -394,14 +388,9 @@ export const martCaseStudy: CaseStudyData = {
     title: "Recovery with a clear resolution.",
     description:
       "The unified recovery system connects confirmation, cancellation, tracking, and rescheduling across mobile and desktop—resolving post-checkout ambiguity without forcing customers into support queues.",
-    impactLabel: "MEASURED OUTCOME",
+    impactLabel: "DESIGN OUTCOME",
     impactDesc:
-      "Decreased post-order cancellation rates and support inquiries by 36% through proactive recipient verification and transparent one-click delivery rescheduling.",
-    metrics: [
-      { value: "-36%", label: "Cancellations & WISMO tickets" },
-      { value: "3 Paths", label: "Complete recovery closure" },
-      { value: "2 Platforms", label: "Mobile & responsive web" },
-    ],
+      "Designed a post-order recovery flow that brings recipient verification, payment context, and delivery options together before shoppers choose an action.",
     previewImages: [
       { image: "/images/projects/mart/4b917.png", label: "Confirmed State" },
       { image: "/images/projects/mart/b4c74.png", label: "Rescheduled State" },

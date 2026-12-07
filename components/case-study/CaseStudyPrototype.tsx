@@ -40,7 +40,7 @@ export default function CaseStudyPrototype({
           <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
           <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
         </svg>
-        Project Outcome
+        Design Outcome
       </span>
       <span className="pointer-events-none absolute -left-[3.5px] -top-[3.5px] h-[7px] w-[7px] border-[1.5px] border-[#0D99FF] bg-[var(--bg2)] opacity-0 transition-opacity group-hover:opacity-100" />
       <span className="pointer-events-none absolute -right-[3.5px] -top-[3.5px] h-[7px] w-[7px] border-[1.5px] border-[#0D99FF] bg-[var(--bg2)] opacity-0 transition-opacity group-hover:opacity-100" />
@@ -49,7 +49,7 @@ export default function CaseStudyPrototype({
 
       <div className="max-w-xl">
         <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#F24E1E]">
-          PROJECT OUTCOME
+          DESIGN OUTCOME
         </span>
         <h2
           id="case-study-prototype-title"

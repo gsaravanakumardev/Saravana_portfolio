@@ -100,7 +100,6 @@ export default function Header({ activePage, onNavigate }: HeaderProps) {
               width={40}
               height={40}
               className="h-full w-full object-cover object-center"
-              priority
             />
           </span>
           <span className="font-bold tracking-[-0.02em]">Saravana Kumar</span>

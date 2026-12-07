@@ -1,9 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
 import { CaseStudyData } from "@/types";
-import { getProjectHref } from "@/data/case-studies";
 import CaseStudyHero from "./CaseStudyHero";
 import CaseStudyOverview from "./CaseStudyOverview";
 import CaseStudyProblem from "./CaseStudyProblem";
@@ -24,10 +22,6 @@ export default function CaseStudyPage({
   onBackToWorks,
   onSelectProject,
 }: CaseStudyPageProps) {
-  const router = useRouter();
-  const handleBackToWorks = onBackToWorks ?? (() => router.push("/work"));
-  const handleSelectProject =
-    onSelectProject ?? ((slug: string) => router.push(getProjectHref(slug)));
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
@@ -56,7 +50,7 @@ export default function CaseStudyPage({
       />
 
       <div className="max-w-[1440px] mx-auto flex flex-col gap-14">
-        <CaseStudyHero meta={data.meta} onBackToWorks={handleBackToWorks} />
+        <CaseStudyHero meta={data.meta} onBackToWorks={onBackToWorks} />
 
         <CaseStudyOverview overview={data.overview} />
         {data.highlight && <CaseStudyHighlight highlight={data.highlight} />}
@@ -72,7 +66,7 @@ export default function CaseStudyPage({
         {/* Navigation & Continue Exploring */}
         <CaseStudyNavigation
           continueExploring={data.continueExploring}
-          onSelectProject={handleSelectProject}
+          onSelectProject={onSelectProject}
         />
       </div>
     </article>
