@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getProjectHref } from "@/data/case-studies";
+import { projects } from "@/data/projects";
 import ScrollReveal from "@/components/common/ScrollReveal";
 
 type HomePageProps = {
@@ -11,13 +12,6 @@ type HomePageProps = {
 };
 
 export default function HomePage({ onViewWork }: HomePageProps) {
-  const projects = [
-    { slug: "civic-voice", num: "01", name: "Civic Voice", cat: "CIVIC TECH", label: "Mobile app", bg: "#e8e5fc", image: "/images/projects/civic-voice/d230b.png", tagline: "Making neighbourhood issues impossible to ignore.", tool: "Figma" },
-    { slug: "curl-diary", num: "02", name: "Curl Diary", cat: "PERSONAL CARE", label: "Mobile app", bg: "#f3e9d9", image: "/images/projects/curl-diary/7aea8.png", tagline: "A little daily care. A better relationship with your curls.", tool: "Figma" },
-    { slug: "mart", num: "03", name: "Mart", cat: "E-COMMERCE", label: "Responsive web", bg: "#ffe4d9", image: "/images/projects/mart/9ba3e.png", tagline: "Turning uncertain orders into confident decisions.", tool: "Figma" },
-    { slug: "medislot", num: "04", name: "Medislot", cat: "HEALTHCARE", label: "Mobile app", bg: "#def0f4", image: "/images/projects/medislot/cf873.png", tagline: "Less searching. More confidence in finding care.", tool: "Figma" },
-  ];
-
   return (
     <div className="min-h-full bg-[var(--bg)] text-[var(--ink)] py-10 px-4 w-full">
       <div className="max-w-[1440px] mx-auto flex flex-col gap-14">
@@ -172,7 +166,7 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                     <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
                     <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
                   </svg>
-                  {p.num} · {p.name} · {p.label}
+                  {p.number} · {p.name} · {p.label}
                 </span>
 
                 {/* 4 corner handles */}
@@ -188,10 +182,10 @@ export default function HomePage({ onViewWork }: HomePageProps) {
                 >
                   <div className="flex justify-between items-center text-[11px] font-semibold text-[#242a25]/80 z-10">
                     <span className="font-mono text-xs px-2 py-0.5 rounded-[4px] bg-white/70 dark:bg-black/50 backdrop-blur-sm border border-black/5">
-                      {p.num}
+                      {p.number}
                     </span>
                     <span className="text-[11px] font-medium px-2.5 py-0.5 rounded-[4px] bg-white/70 dark:bg-black/50 backdrop-blur-sm border border-black/5">
-                      {p.cat}
+                      {p.category}
                     </span>
                   </div>
 
