@@ -30,7 +30,7 @@ const plusJakartaSans = Plus_Jakarta_Sans({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Saravana Kumar | UI/UX & Product Designer",
+    default: "Saravana Kumar | UI/UX Designer in Tirunelveli, India",
     template: "%s | Saravana Kumar",
   },
   description:
@@ -54,7 +54,7 @@ export const metadata: Metadata = {
     locale: "en_IN",
     url: "/",
     siteName: SITE_NAME,
-    title: "Saravana Kumar | UI/UX & Product Designer",
+    title: "Saravana Kumar | UI/UX Designer in Tirunelveli, India",
     description:
       "Explore the portfolio of Saravana Kumar, a UI/UX and product designer based in Tirunelveli, India, open to remote roles with teams in Bengaluru and Hyderabad.",
     images: [
@@ -66,7 +66,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Saravana Kumar | UI/UX & Product Designer",
+    title: "Saravana Kumar | UI/UX Designer in Tirunelveli, India",
     description:
       "UI/UX and product designer based in Tirunelveli, India. Open to remote roles with teams in Bengaluru, Hyderabad, and across India.",
     images: ["/images/profile/homehero.png"],

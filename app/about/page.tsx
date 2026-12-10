@@ -4,18 +4,18 @@ import JsonLd from "@/components/seo/JsonLd";
 import { SITE_NAME, SITE_URL } from "@/data/site";
 
 export const metadata: Metadata = {
-  title: "UI/UX Designer",
+  title: "UI/UX Designer in Tirunelveli",
   description:
     "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
   alternates: { canonical: "/about" },
   openGraph: {
-    title: "About Saravana Kumar | UI/UX & Product Designer",
+    title: "UI/UX Designer in Tirunelveli | About Saravana Kumar",
     description:
       "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
     url: "/about",
   },
   twitter: {
-    title: "About Saravana Kumar | UI/UX & Product Designer",
+    title: "UI/UX Designer in Tirunelveli | About Saravana Kumar",
     description:
       "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
   },

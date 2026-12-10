@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { notFound } from "next/navigation";
+import { notFound, permanentRedirect } from "next/navigation";
 import CaseStudyPage from "@/components/case-study/CaseStudyPage";
 import JsonLd from "@/components/seo/JsonLd";
 import { allCaseStudies, getCaseStudyBySlug, getProjectUrlSlug } from "@/data/case-studies";
@@ -64,7 +64,12 @@ export default async function WorkDetailPage({ params }: PageProps) {
     notFound();
   }
 
-  const canonicalPath = `/work/${getProjectUrlSlug(study.meta.slug)}`;
+  const canonicalSlug = getProjectUrlSlug(study.meta.slug);
+  if (slug !== canonicalSlug) {
+    permanentRedirect(`/work/${canonicalSlug}`);
+  }
+
+  const canonicalPath = `/work/${canonicalSlug}`;
   const canonicalUrl = new URL(canonicalPath, SITE_URL).toString();
   const designScreenFlows = getDesignScreenFlows(study.meta.slug);
   const structuredData = {
