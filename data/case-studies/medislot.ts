@@ -42,10 +42,10 @@ export const medislotCaseStudy: CaseStudyData = {
     description:
       "Doctor information and patient feedback belong together. The profile becomes the bridge between finding a specialist and choosing care.",
     bg: "#eaf5f6",
-    figures: [
-      { image: "/images/projects/medislot/fdccc.png", number: "01", label: "Doctor profile" },
-      { image: "/images/projects/medislot/b181d.png", number: "02", label: "Patient reviews" },
-    ],
+    // figures: [
+    //   { image: "/images/projects/Medislot/06 · Medi Slot · Doctor profile.png", number: "01", label: "Doctor profile" },
+    //   { image: "/images/projects/Medislot/05 · Medi Slot · Find a doctor.png", number: "02", label: "Patient reviews" },
+    // ],
   },
   problem: {
     number: S.PROBLEM,
@@ -149,8 +149,8 @@ export const medislotCaseStudy: CaseStudyData = {
       figures: [
         { image: "/images/projects/medislot/11fca.png", number: "01", label: "Doctor list" },
         { image: "/images/projects/medislot/d9c46.png", number: "02", label: "Filter specialists" },
-        { image: "/images/projects/medislot/fdccc.png", number: "03", label: "Doctor profile" },
-        { image: "/images/projects/medislot/b181d.png", number: "04", label: "Patient reviews" },
+        { image: "/images/projects/Medislot/06 · Medi Slot · Doctor profile.png", number: "03", label: "Doctor profile" },
+        { image: "/images/projects/Medislot/05 · Medi Slot · Find a doctor.png", number: "04", label: "Patient reviews" },
       ],
     },
     {
