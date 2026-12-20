@@ -90,11 +90,11 @@ export default function HeroSection({ onViewWork }: HeroSectionProps) {
             {/* Name + role */}
             <div className="flex flex-col gap-5">
               <h1
-                id="hero-title"
-                className="text-[clamp(44px,5.6vw,72px)] font-extrabold leading-[0.98] tracking-[-0.05em] text-[#121214] [text-wrap:balance] dark:text-[#f5f4f2]"
-              >
-                Saravanakumar G
-              </h1>
+  id="hero-title"
+  className="text-[clamp(36px,5.6vw,72px)] font-extrabold leading-[0.98] tracking-[-0.05em] text-[#121214] [text-wrap:balance] dark:text-[#f5f4f2]"
+>
+  Saravanakumar G
+</h1>
               <div className="flex flex-col gap-1.5">
                 <p className="text-[clamp(18px,2vw,26px)] font-medium leading-[1.25] tracking-[-0.015em] text-[#4b4b50] dark:text-[#c9c8c5]">
                   UI/UX Designer and Design Technologist
