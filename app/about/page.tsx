@@ -6,18 +6,18 @@ import { SITE_NAME, SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "UI/UX Designer in Tirunelveli",
   description:
-    "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
+    "Meet Saravana Kumar, a Ui / Ux designer and Design Technologist in Tirunelveli, India, with React.js skills.",
   alternates: { canonical: "/about" },
   openGraph: {
     title: "UI/UX Designer in Tirunelveli | About Saravana Kumar",
     description:
-      "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
+      "Meet Saravana Kumar, a Ui / Ux designer and Design Technologist in Tirunelveli, India, with React.js skills.",
     url: "/about",
   },
   twitter: {
     title: "UI/UX Designer in Tirunelveli | About Saravana Kumar",
     description:
-      "Meet Saravana Kumar, a UI/UX and product designer and Design Technologist in Tirunelveli, India, with React.js skills.",
+      "Meet Saravana Kumar, a Ui / Ux designer and Design Technologist in Tirunelveli, India, with React.js skills.",
   },
 };
 
