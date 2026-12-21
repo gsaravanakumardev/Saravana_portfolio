@@ -1,8 +1,29 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
+import { usePathname } from "next/navigation";
+import { Code2 } from "lucide-react";
 
 type ToolType = "move" | "frame" | "rect" | "pen" | "text" | "hand" | "comment";
+
+type CommentContext = {
+  pageTitle: string;
+  pagePath: string;
+  sectionTitle: string;
+  elementTag: string;
+  elementLabel: string;
+  elementWidth: number;
+  elementHeight: number;
+  documentX: number;
+  documentY: number;
+};
+
+type CommentDraft = {
+  id: string;
+  x: number;
+  y: number;
+  context: CommentContext;
+};
 
 interface DrawnShape {
   id: string;
@@ -14,27 +35,244 @@ interface DrawnShape {
   d?: string;
   text?: string;
   name?: string;
+  context?: CommentContext;
+}
+
+type InspectorKind = "Text" | "Box" | "Image" | "Element";
+
+type InspectorSelection = {
+  element: Element;
+  kind: InspectorKind;
+  tagName: string;
+  pathname: string;
+  left: number;
+  top: number;
+  width: number;
+  height: number;
+  tooltipLeft: number;
+  tooltipTop: number;
+  fontFamily: string;
+  fontSize: string;
+  fontWeight: string;
+  color: string;
+  padding: string;
+  backgroundColor: string;
+  imageAlt: string;
+  imageSize: string;
+};
+
+function colorToHex(color: string) {
+  const channels = color.match(/\d+(?:\.\d+)?/g);
+  if (!channels || channels.length < 3) return color;
+
+  return `#${channels
+    .slice(0, 3)
+    .map((channel) => Math.round(Number(channel)).toString(16).padStart(2, "0"))
+    .join("")}`;
+}
+
+function getInspectorSelection(
+  element: Element,
+  kind: InspectorKind,
+  pathname: string
+): InspectorSelection {
+  const bounds = element.getBoundingClientRect();
+  const styles = window.getComputedStyle(element);
+  const tooltipWidth = Math.min(280, window.innerWidth - 16);
+  const tooltipHeight = kind === "Box" ? 78 : 62;
+  const left = Math.max(8, Math.min(bounds.left, window.innerWidth - tooltipWidth - 8));
+  const belowTop = bounds.bottom + 8;
+  const top =
+    belowTop + tooltipHeight <= window.innerHeight - 8
+      ? belowTop
+      : Math.max(8, bounds.top - tooltipHeight - 8);
+  const image = element instanceof HTMLImageElement ? element : null;
+
+  return {
+    element,
+    kind,
+    tagName: element.tagName.toLowerCase(),
+    pathname,
+    left: bounds.left,
+    top: bounds.top,
+    width: bounds.width,
+    height: bounds.height,
+    tooltipLeft: left,
+    tooltipTop: top,
+    fontFamily: styles.fontFamily.split(",")[0].replace(/^['"]|['"]$/g, ""),
+    fontSize: styles.fontSize,
+    fontWeight: styles.fontWeight,
+    color: colorToHex(styles.color),
+    padding: styles.padding,
+    backgroundColor:
+      styles.backgroundColor === "rgba(0, 0, 0, 0)"
+        ? "transparent"
+        : colorToHex(styles.backgroundColor),
+    imageAlt: image?.alt.trim() || "Alt text not set",
+    imageSize:
+      image && image.naturalWidth > 0
+        ? `${image.naturalWidth} × ${image.naturalHeight}`
+        : "Image dimensions unavailable",
+  };
+}
+
+function getInspectorTarget(target: Element) {
+  const element = target.closest("svg") ?? target;
+  const tagName = element.tagName.toLowerCase();
+  const kind: InspectorKind =
+    tagName === "img"
+      ? "Image"
+      : /^(h[1-6]|p|a|span|li|button|label|small|strong|em|code)$/.test(tagName)
+        ? "Text"
+        : /^(div|section|article|main|aside|nav|header|footer|figure|form|ul|ol)$/.test(tagName)
+          ? "Box"
+          : "Element";
+
+  return { element, kind };
+}
+
+function getCommentTargetLabel(element: Element) {
+  const directLabel =
+    element.getAttribute("aria-label") ||
+    element.getAttribute("alt") ||
+    element.getAttribute("title");
+  if (directLabel) return directLabel;
+
+  if (
+    element instanceof HTMLInputElement ||
+    element instanceof HTMLTextAreaElement ||
+    element instanceof HTMLSelectElement
+  ) {
+    const label = element.labels?.[0]?.innerText || element.getAttribute("placeholder");
+    return label?.trim() || `${element.tagName.toLowerCase()} form field`;
+  }
+
+  const visibleText = element instanceof HTMLElement ? element.innerText : element.textContent;
+  return visibleText?.replace(/\s+/g, " ").trim() || `${element.tagName.toLowerCase()} element`;
+}
+
+function getCommentContext(
+  element: Element,
+  x: number,
+  y: number,
+  pathname: string
+): CommentContext {
+  const section = element.closest<HTMLElement>(
+    "section, article, main, aside, nav, header, footer"
+  );
+  const sectionHeading = section?.querySelector<HTMLElement>("h1, h2, h3, h4, h5, h6");
+  const sectionTitle =
+    section?.getAttribute("aria-label") ||
+    sectionHeading?.innerText ||
+    section?.tagName.toLowerCase() ||
+    "Page content";
+  const bounds = element.getBoundingClientRect();
+
+  return {
+    pageTitle: document.title.trim().slice(0, 180) || "Portfolio page",
+    pagePath: pathname,
+    sectionTitle: sectionTitle.replace(/\s+/g, " ").trim().slice(0, 180),
+    elementTag: element.tagName.toLowerCase(),
+    elementLabel: getCommentTargetLabel(element).replace(/\s+/g, " ").trim().slice(0, 240),
+    elementWidth: Math.round(bounds.width),
+    elementHeight: Math.round(bounds.height),
+    documentX: Math.round(x + window.scrollX),
+    documentY: Math.round(y + window.scrollY),
+  };
 }
 
 export default function FigmaDock() {
   const [activeTool, setActiveTool] = useState<ToolType>("move");
+  const [devModeOpen, setDevModeOpen] = useState(false);
+  const [inspection, setInspection] = useState<InspectorSelection | null>(null);
   const [shapes, setShapes] = useState<DrawnShape[]>([]);
   const [isDrawing, setIsDrawing] = useState(false);
   const [currentDraw, setCurrentDraw] = useState<{ x: number; y: number; w: number; h: number } | null>(null);
   const [penPoints, setPenPoints] = useState<string>("");
-  const [commentOpen, setCommentOpen] = useState<{ id: string; x: number; y: number } | null>(null);
+  const [commentOpen, setCommentOpen] = useState<CommentDraft | null>(null);
   const [commentText, setCommentText] = useState("");
+  const [commentStatus, setCommentStatus] = useState<"idle" | "sending">("idle");
+  const [commentError, setCommentError] = useState<string | null>(null);
   const canvasRef = useRef<HTMLDivElement>(null);
+  const pathname = usePathname() || "/";
+  const currentInspection =
+    inspection?.pathname === pathname ? inspection : null;
+  const inspectedElement = currentInspection?.element ?? null;
+  const inspectedKind = currentInspection?.kind ?? null;
 
   useEffect(() => {
     document.body.dataset.tool = activeTool;
   }, [activeTool]);
 
+  useEffect(() => {
+    if (!devModeOpen) return;
+
+    const handleInspectClick = (event: MouseEvent) => {
+      if (!(event.target instanceof Element)) return;
+      if (event.target.closest("[data-dev-mode-ui], #fx-canvas-overlay")) return;
+
+      const target = getInspectorTarget(event.target);
+      if (!target.element) return;
+      setInspection(getInspectorSelection(target.element, target.kind, pathname));
+      event.preventDefault();
+      event.stopPropagation();
+    };
+
+    document.addEventListener("click", handleInspectClick, true);
+    return () => document.removeEventListener("click", handleInspectClick, true);
+  }, [devModeOpen, pathname]);
+
+  useEffect(() => {
+    if (!devModeOpen || !inspectedElement || !inspectedKind) return;
+
+    const updateInspection = () => {
+      setInspection((current) => {
+        if (
+          !current ||
+          current.pathname !== pathname ||
+          !inspectedElement.isConnected
+        ) return null;
+        return getInspectorSelection(inspectedElement, inspectedKind, pathname);
+      });
+    };
+
+    window.addEventListener("resize", updateInspection);
+    window.addEventListener("scroll", updateInspection, true);
+    return () => {
+      window.removeEventListener("resize", updateInspection);
+      window.removeEventListener("scroll", updateInspection, true);
+    };
+  }, [
+    devModeOpen,
+    inspectedElement,
+    inspectedKind,
+    pathname,
+  ]);
+
   // Keyboard shortcuts
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.target instanceof HTMLInputElement || e.target instanceof HTMLTextAreaElement) return;
-      if (e.key === "v" || e.key === "V") setActiveTool("move");
+      const target = e.target;
+      if (
+        target instanceof HTMLElement &&
+        (target.isContentEditable ||
+          target instanceof HTMLInputElement ||
+          target instanceof HTMLTextAreaElement ||
+          target instanceof HTMLSelectElement)
+      ) return;
+      if (
+        e.shiftKey &&
+        !e.repeat &&
+        !e.altKey &&
+        !e.ctrlKey &&
+        !e.metaKey &&
+        e.key.toLowerCase() === "d"
+      ) {
+        e.preventDefault();
+        setActiveTool("move");
+        setInspection(null);
+        setDevModeOpen((isOpen) => !isOpen);
+      } else if (e.key === "v" || e.key === "V") setActiveTool("move");
       else if (e.key === "f" || e.key === "F") setActiveTool("frame");
       else if (e.key === "r" || e.key === "R") setActiveTool("rect");
       else if (e.key === "p" || e.key === "P") setActiveTool("pen");
@@ -42,8 +280,12 @@ export default function FigmaDock() {
       else if (e.key === "h" || e.key === "H") setActiveTool("hand");
       else if (e.key === "c" || e.key === "C") setActiveTool("comment");
       else if (e.key === "Escape") {
+        setDevModeOpen(false);
+        setInspection(null);
         setActiveTool("move");
         setCommentOpen(null);
+        setCommentError(null);
+        setCommentStatus("idle");
       }
     };
     window.addEventListener("keydown", handleKeyDown);
@@ -71,14 +313,29 @@ export default function FigmaDock() {
 
     if (activeTool === "comment") {
       const id = "cmt-" + Date.now();
+      const overlay = canvasRef.current;
+      const previousPointerEvents = overlay?.style.pointerEvents ?? "";
+      let target: Element = document.body;
+      if (overlay) {
+        overlay.style.pointerEvents = "none";
+        try {
+          target = document.elementFromPoint(startX, startY) ?? document.body;
+        } finally {
+          overlay.style.pointerEvents = previousPointerEvents;
+        }
+      }
+      const context = getCommentContext(target, startX, startY, pathname);
       const newComment: DrawnShape = {
         id,
         type: "comment",
         x: startX,
         y: startY,
+        context,
       };
       setShapes((prev) => [...prev, newComment]);
-      setCommentOpen({ id, x: startX, y: startY });
+      setCommentOpen({ id, x: startX, y: startY, context });
+      setCommentError(null);
+      setCommentStatus("idle");
       setActiveTool("move");
       return;
     }
@@ -317,21 +574,34 @@ export default function FigmaDock() {
                 <div
                   className="w-8 h-8 rounded-full rounded-bl-none bg-[#F24E1E] shadow-[0_3px_10px_rgba(253,80,81,0.35)] cursor-pointer hover:scale-110 transition-transform"
                   onClick={() => {
-                    setCommentOpen({ id: s.id, x: s.x, y: s.y });
+                    setCommentOpen({
+                      id: s.id,
+                      x: s.x,
+                      y: s.y,
+                      context: s.context ?? getCommentContext(document.body, s.x, s.y, pathname),
+                    });
                     setCommentText(s.text || "");
+                    setCommentError(null);
+                    setCommentStatus("idle");
                   }}
                 />
 
                 {/* Comment preview tooltip on hover */}
-                <div className="absolute left-10 top-0 hidden group-hover:flex items-center gap-2 bg-white dark:bg-[#19191c] border border-black/10 dark:border-white/10 rounded-[8px] px-3 py-1.5 shadow-xl whitespace-nowrap z-50">
-                  <span className="text-[12px] font-medium text-[#121214] dark:text-[#f5f4f2]">{s.text}</span>
+                <div className="absolute left-10 top-0 z-50 hidden max-w-[320px] flex-col gap-1 rounded-[8px] border border-black/10 bg-white px-3 py-2 shadow-xl group-hover:flex dark:border-white/10 dark:bg-[#19191c]">
+                  <span className="pr-5 text-[12px] font-medium text-[#121214] dark:text-[#f5f4f2]">{s.text}</span>
+                  <span className="text-[11px] text-[#66666d] dark:text-[#aaa9a6]">
+                    {s.context?.pageTitle || "Portfolio"} · {s.context?.sectionTitle || "Page"}
+                  </span>
+                  <span className="text-[10px] text-[#85858b] dark:text-[#8f8e8b]">
+                    {s.context?.pagePath || pathname} · &lt;{s.context?.elementTag || "body"}&gt; · {Math.round(s.context?.elementWidth || 0)} × {Math.round(s.context?.elementHeight || 0)}
+                  </span>
                   <button
                     type="button"
                     onClick={(e) => {
                       e.stopPropagation();
                       setShapes((prev) => prev.filter((item) => item.id !== s.id));
                     }}
-                    className="text-[#85858b] dark:text-[#8f8e8b] hover:text-[#F24E1E] text-xs font-bold ml-1.5"
+                    className="absolute right-2 top-2 text-[#85858b] text-xs font-bold hover:text-[#F24E1E] dark:text-[#8f8e8b]"
                     title="Delete note"
                   >
                     ✕
@@ -373,29 +643,63 @@ export default function FigmaDock() {
             <div className="w-8 h-8 rounded-full rounded-bl-none bg-[#F24E1E] shadow-[0_3px_10px_rgba(253,80,81,0.35)] shrink-0" />
 
             {/* Right: Pill Input Capsule */}
+            <div className="flex flex-col gap-1.5">
             <form
-              onSubmit={(e) => {
+              onSubmit={async (e) => {
                 e.preventDefault();
-                if (!commentText.trim()) return;
+                const comment = commentText.trim();
+                if (!comment || commentStatus === "sending") return;
 
-                // Save comment text on the pin shape
-                setShapes((prev) =>
-                  prev.map((s) => (s.id === commentOpen.id ? { ...s, text: commentText.trim() } : s))
-                );
+                setCommentStatus("sending");
+                setCommentError(null);
+                try {
+                  const response = await fetch("/api/comment", {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify({
+                      comment,
+                      x: commentOpen.x,
+                      y: commentOpen.y,
+                      context: commentOpen.context,
+                    }),
+                  });
+                  const result: unknown = await response.json();
+                  const serverMessage =
+                    typeof result === "object" &&
+                    result !== null &&
+                    "error" in result &&
+                    typeof result.error === "string"
+                      ? result.error
+                      : "Unable to send comment. Please try again.";
+                  if (!response.ok) throw new Error(serverMessage);
+                  if (
+                    typeof result !== "object" ||
+                    result === null ||
+                    !("message" in result) ||
+                    typeof result.message !== "string"
+                  ) {
+                    throw new Error("The server returned an invalid response. Please try again.");
+                  }
 
-                // Send comment via API
-                fetch('/api/comment', {
-                  method: 'POST',
-                  headers: { 'Content-Type': 'application/json' },
-                  body: JSON.stringify({
-                    comment: commentText.trim(),
-                    x: commentOpen.x,
-                    y: commentOpen.y,
-                  }),
-                }).catch(console.error);
-
-                setCommentOpen(null);
-                setCommentText("");
+                  setShapes((prev) =>
+                    prev.map((shape) =>
+                      shape.id === commentOpen.id
+                        ? { ...shape, text: comment, context: commentOpen.context }
+                        : shape
+                    )
+                  );
+                  setCommentOpen(null);
+                  setCommentText("");
+                  setCommentStatus("idle");
+                } catch (error) {
+                  console.error("Portfolio comment submission failed:", error);
+                  setCommentError(
+                    error instanceof Error
+                      ? error.message
+                      : "Unable to send comment. Please try again."
+                  );
+                  setCommentStatus("idle");
+                }
               }}
               className="flex items-center gap-2 bg-white dark:bg-[#19191c] border-[1.5px] border-[#F24E1E] ring-[2.5px] ring-[#F24E1E]/20 rounded-full h-10 pl-4 pr-1.5 shadow-[0_4px_24px_rgba(0,0,0,0.15)] min-w-[280px] sm:min-w-[340px] transition-all"
             >
@@ -405,6 +709,7 @@ export default function FigmaDock() {
                 value={commentText}
                 onChange={(e) => setCommentText(e.target.value)}
                 placeholder="Add a comment"
+                aria-invalid={Boolean(commentError)}
                 className="flex-1 bg-transparent border-none outline-none text-[13px] text-[#121214] dark:text-[#f5f4f2] placeholder:text-[#85858b] dark:placeholder:text-[#8f8e8b] min-w-0"
                 onKeyDown={(e) => {
                   if (e.key === "Escape") {
@@ -412,14 +717,16 @@ export default function FigmaDock() {
                     setShapes((prev) => prev.filter((s) => s.id !== commentOpen.id || s.text));
                     setCommentOpen(null);
                     setCommentText("");
+                    setCommentError(null);
+                    setCommentStatus("idle");
                   }
                 }}
               />
               <button
                 type="submit"
-                disabled={!commentText.trim()}
-                aria-label="Send comment"
-                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all ${commentText.trim()
+                disabled={!commentText.trim() || commentStatus === "sending"}
+                aria-label={commentStatus === "sending" ? "Sending comment" : "Send comment"}
+                className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 transition-all ${commentText.trim() && commentStatus !== "sending"
                   ? "bg-[#F24E1E] text-white hover:bg-[#DC414D] hover:scale-105 shadow-sm cursor-pointer"
                   : "bg-[#e5e5e7] dark:bg-[#2e2e32] text-[#a1a1aa] cursor-not-allowed"
                   }`}
@@ -429,6 +736,12 @@ export default function FigmaDock() {
                 </svg>
               </button>
             </form>
+            {commentError && (
+              <p role="alert" className="max-w-[340px] text-[12px] leading-relaxed text-red-600 dark:text-red-400">
+                {commentError}
+              </p>
+            )}
+            </div>
           </div>
         )}
       </div>
@@ -436,8 +749,9 @@ export default function FigmaDock() {
       {/* ── Figma Floating Toolbar Dock ── */}
       <div
         role="toolbar"
-        aria-label="Figma tools dock"
-        className="fixed bottom-4 left-1/2 -translate-x-1/2 z-50 flex items-center gap-[2px] p-[3px] bg-white dark:bg-[#1e1e1f] border border-black/10 dark:border-white/10 rounded-[12px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all duration-300"
+        aria-label="Portfolio tools"
+        data-dev-mode-ui
+        className="fixed bottom-[calc(1rem+env(safe-area-inset-bottom))] left-1/2 z-50 flex max-w-[calc(100vw-1rem)] -translate-x-1/2 items-center gap-[2px] overflow-x-auto rounded-[12px] border border-black/10 bg-white p-[3px] shadow-[0_12px_32px_rgba(0,0,0,0.12)] backdrop-blur-md transition-all duration-300 [scrollbar-width:none] dark:border-white/10 dark:bg-[#1e1e1f] dark:shadow-[0_12px_32px_rgba(0,0,0,0.5)] [&::-webkit-scrollbar]:hidden"
       >
         {tools.map((t) => {
           const isActive = activeTool === t.id;
@@ -459,6 +773,29 @@ export default function FigmaDock() {
             </button>
           );
         })}
+
+        <div aria-hidden="true" className="mx-1 h-5 w-px shrink-0 bg-black/10 dark:bg-white/10" />
+        <button
+          type="button"
+          onClick={() => {
+            setActiveTool("move");
+            setInspection(null);
+            setDevModeOpen((isOpen) => !isOpen);
+          }}
+          aria-label={devModeOpen ? "Close Dev Mode (Shift+D)" : "Open Dev Mode (Shift+D)"}
+          aria-pressed={devModeOpen}
+          aria-controls={devModeOpen ? "dev-mode-panel" : undefined}
+          className={`group relative grid h-[34px] w-[34px] shrink-0 place-items-center rounded-[7px] transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#0D99FF] ${
+            devModeOpen
+              ? "bg-[#0D99FF] text-white"
+              : "text-[#4b4b50] hover:bg-[#f0f0f2] hover:text-[#121214] dark:text-[#f5f4f2] dark:hover:bg-[#2a2a2b] dark:hover:text-white"
+          }`}
+        >
+          <Code2 aria-hidden="true" size={17} />
+          <span className="pointer-events-none absolute bottom-[calc(100%+8px)] left-1/2 -translate-x-1/2 whitespace-nowrap rounded-[5px] bg-[#121214] px-2 py-1 text-[11px] font-medium text-white opacity-0 shadow-sm transition-opacity duration-150 group-hover:opacity-100 group-focus-visible:opacity-100">
+            Dev Mode · Shift+D
+          </span>
+        </button>
 
         {/* Undo and Clear actions when elements exist */}
         {shapes.length > 0 && (
@@ -485,6 +822,80 @@ export default function FigmaDock() {
           </>
         )}
       </div>
+
+      {devModeOpen && (
+        <>
+          {currentInspection && (
+            <>
+              <div
+                aria-hidden="true"
+                className="pointer-events-none fixed z-[45] border border-[#0D99FF] shadow-[inset_0_0_0_1px_rgba(13,153,255,0.18)]"
+                style={{
+                  left: currentInspection.left,
+                  top: currentInspection.top,
+                  width: currentInspection.width,
+                  height: currentInspection.height,
+                }}
+              />
+              <div
+                id="dev-mode-panel"
+                data-dev-mode-ui
+                role="status"
+                aria-live="polite"
+                className="pointer-events-none fixed z-[60] w-[min(17.5rem,calc(100vw-1rem))] rounded-[9px] bg-[#19191c] px-3 py-2.5 text-white shadow-[0_8px_24px_rgba(0,0,0,0.3)]"
+                style={{
+                  left: currentInspection.tooltipLeft,
+                  top: currentInspection.tooltipTop,
+                }}
+              >
+                <div className="flex items-center justify-between gap-3">
+                  <span className="text-[12px] font-semibold">{currentInspection.tagName}</span>
+                  <span className="text-[12px] tabular-nums text-[#b8b8bd]">
+                    {Math.round(currentInspection.width)} × {Math.round(currentInspection.height)}
+                  </span>
+                </div>
+                {currentInspection.kind === "Box" ? (
+                  <div className="mt-2 truncate text-[11px] text-[#d4d4d8]">
+                    Padding {currentInspection.padding} · Background {currentInspection.backgroundColor}
+                  </div>
+                ) : currentInspection.kind === "Image" ? (
+                  <div className="mt-2 truncate text-[11px] text-[#d4d4d8]">
+                    Alt: {currentInspection.imageAlt} · {currentInspection.imageSize}
+                  </div>
+                ) : (
+                  <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-[#d4d4d8]">
+                    <span className="truncate">
+                      {currentInspection.fontFamily} · {currentInspection.fontSize} · {currentInspection.fontWeight}
+                    </span>
+                    <span className="flex shrink-0 items-center gap-1.5">
+                      <span
+                        aria-hidden="true"
+                        className="h-2.5 w-2.5 rounded-[2px] border border-white/30"
+                        style={{ backgroundColor: currentInspection.color }}
+                      />
+                      {currentInspection.color}
+                    </span>
+                  </div>
+                )}
+              </div>
+            </>
+          )}
+          {!currentInspection && (
+            <div
+              id="dev-mode-panel"
+              data-dev-mode-ui
+              role="status"
+              aria-live="polite"
+              className="fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] left-1/2 z-[60] w-[min(19rem,calc(100vw-2rem))] -translate-x-1/2 rounded-[10px] border border-black/10 bg-[var(--bg2)] px-4 py-3 text-center text-[12px] text-[var(--ink)] shadow-[0_8px_24px_rgba(0,0,0,0.14)] dark:border-white/10"
+            >
+              Click any text or section to inspect its size and styles.
+              <span className="mt-1 block text-[11px] text-[#85858b] dark:text-[#a1a1aa]">
+                Press Esc to exit Dev Mode
+              </span>
+            </div>
+          )}
+        </>
+      )}
     </>
   );
 }
