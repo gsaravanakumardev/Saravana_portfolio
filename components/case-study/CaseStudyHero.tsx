@@ -56,7 +56,7 @@ export default function CaseStudyHero({
       <span className="absolute -bottom-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-[var(--bg2)] border-[1.5px] border-[#0D99FF] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
       {/* Top Nav */}
-      <nav className="flex justify-between items-center text-[12px] font-semibold pb-4 border-b border-black/10 dark:border-white/10 mb-6">
+      {/* <nav className="flex justify-between items-center text-[12px] font-semibold pb-4 border-b border-black/10 dark:border-white/10 mb-6">
         <Link
           href="/work"
           onClick={handleBackToWorks}
@@ -65,10 +65,7 @@ export default function CaseStudyHero({
           <ArrowLeft className="w-4 h-4" />
           <span>All works</span>
         </Link>
-        <span className="text-[#85858b] dark:text-[#a1a1aa] text-[11px] font-semibold tracking-wider uppercase">
-          CASE STUDY · {meta.year}
-        </span>
-      </nav>
+      </nav> */}
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
         <ScrollReveal direction="up" delay={50} className="lg:col-span-5 flex flex-col gap-4">

@@ -392,9 +392,9 @@ export const martCaseStudy: CaseStudyData = {
     impactDesc:
       "Designed a post-order recovery flow that brings recipient verification, payment context, and delivery options together before shoppers choose an action.",
     previewImages: [
-      { image: "/images/projects/mart/4b917.png", label: "Confirmed State" },
-      { image: "/images/projects/mart/b4c74.png", label: "Rescheduled State" },
-      { image: "/images/projects/mart/8825d.png", label: "Merchant Impact" },
+      { image: "/images/projects/Mart-Mobile/Mart_mobOrderConfirmed.png", label: "Order Confirmed" },
+      { image: "/images/projects/Mart-Mobile/Mart_mobRecipientVerification.png", label: "Recipient Verification" },
+      { image: "/images/projects/Mart-Mobile/Mart_mobRescheduleDelivery.png", label: "Reschedule Delivery" },
     ],
   },
   reflection: {

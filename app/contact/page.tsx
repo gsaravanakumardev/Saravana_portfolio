@@ -6,7 +6,7 @@ import { SITE_URL } from "@/data/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Saravana Kumar, a Ui / Ux designer and Design Technologist in Tirunelveli, India, about design opportunities.",
+    "Contact Saravana Kumar, a UI/UX Designer and Design Technologist in Tirunelveli, India, about design opportunities.",
   alternates: { canonical: "/contact" },
   openGraph: {
     title: "Contact Saravana Kumar | UI/UX & Product Designer",

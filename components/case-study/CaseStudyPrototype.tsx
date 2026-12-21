@@ -134,18 +134,6 @@ export default function CaseStudyPrototype({
         aria-labelledby="case-study-prototype-title"
         className="group relative flex flex-col gap-6 rounded-[6px] border border-black/10 bg-[var(--bg2)] p-6 shadow-[0_1px_3px_rgba(0,0,0,0.04)] transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] dark:border-white/10 sm:p-8 lg:flex-row lg:items-center lg:justify-between lg:p-10"
       >
-        <span className="absolute bottom-[calc(100%+6px)] left-0 inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] transition-colors group-hover:text-[#F24E1E] dark:text-[#8f8e8b]">
-          <svg
-            viewBox="0 0 16 16"
-            className="h-3.5 w-3.5 fill-none stroke-current"
-            strokeWidth="1.5"
-            aria-hidden="true"
-          >
-            <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
-            <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
-          </svg>
-          Design screens
-        </span>
         <span className="pointer-events-none absolute -left-[3.5px] -top-[3.5px] h-[7px] w-[7px] border-[1.5px] border-[#0D99FF] bg-[var(--bg2)] opacity-0 transition-opacity group-hover:opacity-100" />
         <span className="pointer-events-none absolute -right-[3.5px] -top-[3.5px] h-[7px] w-[7px] border-[1.5px] border-[#0D99FF] bg-[var(--bg2)] opacity-0 transition-opacity group-hover:opacity-100" />
         <span className="pointer-events-none absolute -bottom-[3.5px] -left-[3.5px] h-[7px] w-[7px] border-[1.5px] border-[#0D99FF] bg-[var(--bg2)] opacity-0 transition-opacity group-hover:opacity-100" />
@@ -176,7 +164,7 @@ export default function CaseStudyPrototype({
                 key={flow.label}
                 className="rounded-full border border-black/10 bg-[var(--bg3)] px-3 py-1 text-[11px] font-medium text-[#4b4b50] dark:border-white/10 dark:text-[#c9c8c5]"
               >
-                {flow.label} · {flow.screens.length}
+                {flow.label}
               </span>
             ))}
           </div>
@@ -260,12 +248,6 @@ export default function CaseStudyPrototype({
                 >
                   {activeScreen.label}
                 </h2>
-                <p
-                  aria-live="polite"
-                  className="mt-0.5 text-[11px] font-medium text-black/55"
-                >
-                  Screen {viewer.screenIndex + 1} of {activeFlow.screens.length}
-                </p>
               </div>
               <button
                 ref={closeButtonRef}
@@ -298,7 +280,7 @@ export default function CaseStudyPrototype({
                         : "border-black/10 bg-white/35 text-[#35353a] hover:border-black/20 hover:bg-white/65"
                     }`}
                   >
-                    {flow.label} · {flow.screens.length}
+                    {flow.label}
                   </button>
                 ))}
               </nav>

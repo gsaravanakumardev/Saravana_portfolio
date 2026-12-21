@@ -64,6 +64,7 @@ export default function CaseStudyNavigation({
             index={idx}
             onSelectProject={onSelectProject}
             showProjectNumber={false}
+            showProjectYear={false}
           />
         ))}
       </div>

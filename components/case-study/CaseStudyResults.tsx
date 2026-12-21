@@ -4,8 +4,12 @@ import Image from "next/image";
 import { AlertCircle, ArrowRight, CheckCircle2, ShieldCheck } from "lucide-react";
 import { CaseStudyMetric, EdgeCaseItem } from "@/types";
 import ScrollReveal from "@/components/common/ScrollReveal";
+import type { DesignScreenFlow } from "@/data/design-screen-flows";
+import { cleanDesignScreenTitle } from "./design-screen-title";
 
 type CaseStudyResultsProps = {
+  cardBg: string;
+  screenFlows: DesignScreenFlow[];
   results: {
     number: string;
     title: string;
@@ -24,12 +28,49 @@ type CaseStudyResultsProps = {
 };
 
 export default function CaseStudyResults({
+  cardBg,
+  screenFlows,
   results,
   reflection,
 }: CaseStudyResultsProps) {
+  const projectScreens = screenFlows
+    .filter((flow) => /mobile/i.test(flow.label))
+    .flatMap((flow) => flow.screens);
+  const fallbackScreens = projectScreens.length > 0
+    ? projectScreens
+    : screenFlows.flatMap((flow) => flow.screens);
+  const firstJourneyScreens = new Set(
+    fallbackScreens.slice(0, 5).map((screen) => screen.image)
+  );
+  const uniquePreviews = (results.previewImages ?? []).filter(
+    (screen, index, previews) =>
+      !firstJourneyScreens.has(screen.image) &&
+      previews.findIndex((preview) => preview.image === screen.image) === index
+  );
+  const otherScreens = fallbackScreens
+    .slice(5)
+    .filter(
+      (screen, index, screens) =>
+        !firstJourneyScreens.has(screen.image) &&
+        screens.findIndex((candidate) => candidate.image === screen.image) === index
+    );
+  const selectedScreens = [0, Math.floor((otherScreens.length - 1) / 2), otherScreens.length - 1]
+    .filter((index, position, indices) => indices.indexOf(index) === position)
+    .map((index) => otherScreens[index])
+    .filter((screen) => screen !== undefined)
+    .map((screen) => ({
+      image: screen.image,
+      label: cleanDesignScreenTitle(screen.label),
+    }));
+  const outcomeScreens = uniquePreviews.length > 0
+    ? uniquePreviews.map((screen) => ({
+        ...screen,
+        label: cleanDesignScreenTitle(screen.label),
+      }))
+    : selectedScreens;
+
   return (
     <div className="flex flex-col gap-14 w-full">
-      {/* Frame 09: Recovery With a Clear Resolution */}
       <section className="group relative bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-6 sm:p-10 md:p-12 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         {/* Frame Tag */}
         <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">
@@ -37,7 +78,7 @@ export default function CaseStudyResults({
             <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
             <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
           </svg>
-          09 · Design Outcome
+          Design Outcome
         </span>
 
         {/* 4 corner handles */}
@@ -49,9 +90,6 @@ export default function CaseStudyResults({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           {/* Left: Resolution Narrative + Balanced Impact Callout */}
           <ScrollReveal direction="up" className="lg:col-span-7 flex flex-col gap-4">
-            <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F24E1E]">
-              {results.number} / DESIGN OUTCOME
-            </span>
             <h2 className="text-[28px] sm:text-[34px] font-extrabold leading-[1.16] tracking-[-0.03em] text-[#121214] dark:text-[#f5f4f2]">
               {results.title}
             </h2>
@@ -69,6 +107,11 @@ export default function CaseStudyResults({
                 {results.impactDesc}
               </p>
             </div>
+            {(!results.metrics || results.metrics.length === 0) && (
+              <p className="text-[12px] leading-relaxed text-[#85858b] dark:text-[#a1a1aa]">
+                Quantitative outcome metrics are not included in this case study.
+              </p>
+            )}
           </ScrollReveal>
 
           {/* Right: Outcome Metrics + Supporting UI Screens */}
@@ -91,21 +134,24 @@ export default function CaseStudyResults({
               </div>
             )}
 
-            {results.previewImages && results.previewImages.length > 0 && (
-              <div className="p-4 rounded-[8px] bg-[var(--bg3)] border border-black/10 dark:border-white/10 flex flex-col gap-3">
+            {outcomeScreens.length > 0 && (
+              <div
+                className="rounded-[8px] border border-black/10 p-4 dark:border-white/10"
+                style={{ backgroundColor: cardBg }}
+              >
                 <span className="text-[11px] font-semibold uppercase tracking-wider text-[#85858b] dark:text-[#a1a1aa]">
-                  FINAL RESOLUTION SCREENS
+                  OUTCOME IN THE INTERFACE
                 </span>
-                <div className="grid grid-cols-3 gap-3">
-                  {results.previewImages.map((img) => (
+                <div className="mt-3 grid grid-cols-3 gap-3">
+                  {outcomeScreens.map((img) => (
                     <div key={img.image + img.label} className="flex flex-col items-center gap-1.5">
-                      <div className="w-full rounded-[6px] overflow-hidden border border-black/5 dark:border-white/10 bg-[var(--bg2)] p-1.5">
+                      <div className="relative aspect-[9/16] w-full overflow-hidden">
                         <Image
                           src={img.image}
                           alt={img.label}
-                          width={180}
-                          height={360}
-                          className="w-full h-auto object-contain"
+                          fill
+                          sizes="(min-width: 1024px) 12vw, (min-width: 640px) 22vw, 28vw"
+                          className="object-contain p-1"
                         />
                       </div>
                       <span className="text-[11px] font-semibold text-[#35353a] dark:text-[#d4d4d8] text-center">
@@ -120,7 +166,6 @@ export default function CaseStudyResults({
         </div>
       </section>
 
-      {/* Frame 10: Edge Cases & Key Learnings */}
       <section className="group relative bg-[var(--bg2)] rounded-[6px] border border-black/10 dark:border-white/10 p-6 sm:p-10 md:p-12 transition-all duration-300 hover:ring-[1.5px] hover:ring-[#0D99FF] shadow-[0_1px_3px_rgba(0,0,0,0.04)]">
         {/* Frame Tag */}
         <span className="absolute left-0 bottom-[calc(100%+6px)] inline-flex items-center gap-1.5 text-[11px] font-medium text-[#85858b] dark:text-[#8f8e8b] group-hover:text-[#F24E1E] transition-colors select-none">
@@ -128,7 +173,7 @@ export default function CaseStudyResults({
             <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
             <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
           </svg>
-          10 · Reflection · Edge Cases &amp; Learnings
+          Reflection · Edge Cases &amp; Learnings
         </span>
 
         {/* 4 corner handles */}
@@ -138,9 +183,6 @@ export default function CaseStudyResults({
         <span className="absolute -bottom-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-[var(--bg2)] border-[1.5px] border-[#0D99FF] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
         <ScrollReveal direction="up" className="flex flex-col gap-3 max-w-3xl">
-          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F24E1E]">
-            {reflection.number} / KEY LEARNINGS &amp; EDGE CASES
-          </span>
           <h3 className="text-[26px] sm:text-[32px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#121214] dark:text-[#f5f4f2]">
             {reflection.title}
           </h3>
@@ -161,9 +203,6 @@ export default function CaseStudyResults({
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-[15px] font-bold text-[#121214] dark:text-[#f5f4f2]">
                     {ec.scenario}
-                  </span>
-                  <span className="font-mono text-[11px] font-bold px-2 py-0.5 rounded-[5px] bg-[var(--bg2)] border border-black/10 dark:border-white/10 text-[#85858b] dark:text-[#a1a1aa]">
-                    Case 0{idx + 1}
                   </span>
                 </div>
 

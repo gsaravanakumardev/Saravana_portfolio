@@ -21,7 +21,7 @@ export default function CaseStudyResearch({ research }: CaseStudyResearchProps) 
           <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
           <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
         </svg>
-        05 · Research · Research &amp; Insights
+        Research · Research &amp; Insights
       </span>
 
       {/* 4 corner handles */}
@@ -33,9 +33,6 @@ export default function CaseStudyResearch({ research }: CaseStudyResearchProps) 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
         {/* Title block */}
         <ScrollReveal direction="up" className="lg:col-span-5 flex flex-col gap-3">
-          <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F24E1E]">
-            {research.number}
-          </span>
           <h2 className="text-[26px] sm:text-[32px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#121214] dark:text-[#f5f4f2] whitespace-pre-line">
             {research.title}
           </h2>
@@ -53,16 +50,10 @@ export default function CaseStudyResearch({ research }: CaseStudyResearchProps) 
               key={insight.title}
               delay={idx * 70}
               direction="up"
-              className="p-5 rounded-[6px] border border-black/10 dark:border-white/10 bg-[var(--bg3)] flex flex-col gap-1.5 hover:border-[#0D99FF] transition-colors"
+              className="p-5 rounded-[6px] border border-black/10 dark:border-white/10 bg-[var(--bg3)] flex flex-col hover:border-[#0D99FF] transition-colors"
             >
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F24E1E]">
-                {insight.number} · {insight.label}
-              </span>
               <p className="text-[17px] font-bold text-[#121214] dark:text-[#f5f4f2]">
                 {insight.title}
-              </p>
-              <p className="text-[14px] leading-[1.6] text-[#4b4b50] dark:text-[#c9c8c5]">
-                {insight.description}
               </p>
             </ScrollReveal>
           ))}

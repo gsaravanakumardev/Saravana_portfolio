@@ -44,6 +44,19 @@ export default function CaseStudyProblem({ problem }: CaseStudyProblemProps) {
           <p className="text-[16px] sm:text-[17px] leading-[1.65] text-[#4b4b50] dark:text-[#c9c8c5] pt-1">
             {problem.description}
           </p>
+          {problem.painPoints && problem.painPoints.length > 0 && (
+            <ul className="flex flex-col gap-2 pt-3">
+              {problem.painPoints.map((painPoint) => (
+                <li
+                  key={painPoint}
+                  className="flex items-start gap-2 text-[14px] leading-[1.5] text-[#4b4b50] dark:text-[#c9c8c5]"
+                >
+                  <span aria-hidden="true" className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#F24E1E]" />
+                  {painPoint}
+                </li>
+              ))}
+            </ul>
+          )}
         </ScrollReveal>
 
         {/* Right: Challenge & Clean Pillars */}

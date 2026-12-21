@@ -6,9 +6,12 @@ import CaseStudyHero from "./CaseStudyHero";
 import CaseStudyOverview from "./CaseStudyOverview";
 import CaseStudyProblem from "./CaseStudyProblem";
 import CaseStudyHighlight from "./CaseStudyHighlight";
+import CaseStudyResearch from "./CaseStudyResearch";
+import CaseStudyJourney from "./CaseStudyJourney";
+import CaseStudyStrategy from "./CaseStudyStrategy";
 import CaseStudyStory from "./CaseStudyStory";
 import CaseStudyDesignSystem from "./CaseStudyDesignSystem";
-import CaseStudyPrototype from "./CaseStudyPrototype";
+import CaseStudyResults from "./CaseStudyResults";
 import CaseStudyNavigation from "./CaseStudyNavigation";
 import type { DesignScreenFlow } from "@/data/design-screen-flows";
 
@@ -58,15 +61,21 @@ export default function CaseStudyPage({
         <CaseStudyOverview overview={data.overview} />
         {data.highlight && <CaseStudyHighlight highlight={data.highlight} />}
         <CaseStudyProblem problem={data.problem} />
+        <CaseStudyResearch research={data.research} />
+        <CaseStudyJourney
+          key={data.meta.slug}
+          cardBg={data.meta.cardBg}
+          journey={data.journey}
+          screenFlows={screenFlows}
+        />
+        <CaseStudyStrategy strategy={data.strategy} />
         <CaseStudyStory story={data.story} />
         <CaseStudyDesignSystem designSystem={data.designSystem} />
-        <CaseStudyPrototype
-          projectTitle={data.meta.title}
-          title={data.results.title}
-          description={data.results.impactDesc}
-          prototypes={data.prototypes}
-          screenFlows={screenFlows}
+        <CaseStudyResults
           cardBg={data.meta.cardBg}
+          screenFlows={screenFlows}
+          results={data.results}
+          reflection={data.reflection}
         />
 
         {/* Navigation & Continue Exploring */}

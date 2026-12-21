@@ -84,7 +84,7 @@ export default function HeroSection({ onViewWork }: HeroSectionProps) {
             {/* Availability */}
             <p className="inline-flex w-fit items-center gap-2.5 rounded-full border border-black/10 px-3.5 py-1.5 text-[12.5px] font-medium text-[#4b4b50] dark:border-white/10 dark:text-[#c9c8c5]">
               <span className="h-2 w-2 rounded-full bg-green-500 shadow-[0_0_0_3px_rgba(34,197,94,0.2)] motion-safe:animate-pulse" />
-              Open to Ui / Ux Designer and Design Technologist roles
+              Open to UI/UX Designer and Design Technologist roles
             </p>
 
             {/* Name + role */}
@@ -100,14 +100,14 @@ export default function HeroSection({ onViewWork }: HeroSectionProps) {
                   UI/UX Designer and Design Technologist
                 </p>
                 <p className="text-[13px] text-[#85858b] dark:text-[#8f8e8b]">
-                  Based in Chennai. Available in Bangalore, Hyderabad and remote.
+                  Based in Tirunelveli. Available in Bengaluru, Hyderabad, and remote.
                 </p>
               </div>
             </div>
 
             {/* Intro */}
             <p className="max-w-[50ch] text-[17px] leading-[1.65] text-[#4b4b50] [text-wrap:pretty] dark:text-[#c9c8c5] sm:text-[18px]">
-              Ui / Ux Designer with a software engineering background. I take ideas from research and wireframes to Figma
+              UI/UX Designer with a software engineering background. I take ideas from research and wireframes to Figma
               prototypes, design systems, and production-ready React and Tailwind, with usability and accessibility built in.
             </p>
 

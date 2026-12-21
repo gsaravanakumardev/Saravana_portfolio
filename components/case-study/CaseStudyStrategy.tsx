@@ -21,7 +21,7 @@ export default function CaseStudyStrategy({ strategy }: CaseStudyStrategyProps) 
           <rect x="2.5" y="3.5" width="10" height="4" rx="1" />
           <rect x="2.5" y="9.5" width="6" height="4" rx="1" />
         </svg>
-        06 · Strategy · {strategy.title}
+        Strategy · {strategy.title}
       </span>
 
       {/* 4 corner handles */}
@@ -31,27 +31,19 @@ export default function CaseStudyStrategy({ strategy }: CaseStudyStrategyProps) 
       <span className="absolute -bottom-[3.5px] -right-[3.5px] w-[7px] h-[7px] bg-[var(--bg2)] border-[1.5px] border-[#0D99FF] opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
       <ScrollReveal direction="up" className="flex flex-col gap-2 mb-6">
-        <span className="text-[11px] font-semibold tracking-[0.12em] uppercase text-[#F24E1E]">
-          {strategy.number}
-        </span>
         <h2 className="text-[26px] sm:text-[34px] font-extrabold leading-[1.18] tracking-[-0.025em] text-[#121214] dark:text-[#f5f4f2]">
           {strategy.title}
         </h2>
       </ScrollReveal>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5 pt-5 border-t border-black/10 dark:border-white/10">
-        {strategy.pillars.map((pillar, idx) => {
-          const cleanNum = pillar.number.replace(/[^0-9]/g, "") || `0${idx + 1}`;
-          return (
+        {strategy.pillars.map((pillar, idx) => (
             <ScrollReveal
               key={pillar.title}
               delay={idx * 70}
               direction="up"
               className="p-5 sm:p-6 rounded-[6px] border border-black/10 dark:border-white/10 bg-[var(--bg3)] flex flex-col gap-2.5 hover:border-[#0D99FF] transition-colors"
             >
-              <span className="text-[11px] font-semibold uppercase tracking-wider text-[#F24E1E]">
-                PILLAR {cleanNum} —
-              </span>
               <p className="text-[18px] font-bold leading-[1.3] text-[#121214] dark:text-[#f5f4f2]">
                 {pillar.title}
               </p>
@@ -59,8 +51,7 @@ export default function CaseStudyStrategy({ strategy }: CaseStudyStrategyProps) 
                 {pillar.description}
               </p>
             </ScrollReveal>
-          );
-        })}
+        ))}
       </div>
     </section>
   );

@@ -96,7 +96,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         url: SITE_URL,
         jobTitle: "UI/UX Designer, Product Designer, and Design Technologist",
         description:
-          "Ui / Ux designer and Design Technologist based in Tirunelveli, Tamil Nadu, India, with a software development background and React.js skills.",
+          "UI/UX Designer and Design Technologist based in Tirunelveli, Tamil Nadu, India, with a software development background and React.js skills.",
         image: `${SITE_URL}/images/profile/Saravana%20Kumar.jpg`,
         address: {
           "@type": "PostalAddress",

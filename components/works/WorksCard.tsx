@@ -13,6 +13,7 @@ type WorksCardProps = {
   index: number;
   onSelectProject?: (slug: string) => void;
   showProjectNumber?: boolean;
+  showProjectYear?: boolean;
 };
 
 export default function WorksCard({
@@ -20,6 +21,7 @@ export default function WorksCard({
   index,
   onSelectProject,
   showProjectNumber = true,
+  showProjectYear = true,
 }: WorksCardProps) {
   const handleSelect = (event: MouseEvent<HTMLAnchorElement>) => {
     if (
@@ -94,7 +96,7 @@ export default function WorksCard({
         <div className="flex flex-col gap-2 pt-4">
           <div className="flex justify-between items-center text-[11px] text-[#85858b] dark:text-[#8f8e8b] uppercase tracking-wider font-medium">
             <span className="font-semibold text-[#4b4b50] dark:text-[#c9c8c5]">{project.label}</span>
-            <span>{project.year}</span>
+            {showProjectYear && <span>{project.year}</span>}
           </div>
 
           <h3 className="text-[20px] font-bold tracking-[-0.02em] text-[#121214] dark:text-[#f5f4f2] transition-colors group-hover:text-[#F24E1E]">
