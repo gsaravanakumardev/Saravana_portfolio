@@ -6,7 +6,6 @@ import Header from "@/components/Header";
 import Sidebar from "@/components/Sidebar";
 import FigmaDock from "@/components/common/FigmaDock";
 import CustomCursor from "@/components/common/CustomCursor";
-import PortfolioLoader from "@/components/common/PortfolioLoader";
 import { getCaseStudyBySlug, getProjectHref } from "@/data/case-studies";
 
 function resolvePageFromPathname(pathname: string): string {
@@ -48,7 +47,6 @@ export default function PortfolioShell({ children }: { children: React.ReactNode
 
   return (
     <div id="home" className="min-h-screen bg-[var(--bg)]">
-      <PortfolioLoader />
       <Header activePage={activePage} onNavigate={handleHeaderNavigate} />
       <div className="relative flex min-h-[calc(100vh-48px)]">
         <Sidebar
